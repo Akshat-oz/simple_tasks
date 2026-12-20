@@ -1,0 +1,59 @@
+/* ==========================================================
+   MessMate - auth.css
+   Only for Login and Register pages.
+   Load order: Bootstrap -> style.css -> auth.css
+   ========================================================== */
+
+/* ==========================================================
+   17. AUTH PAGES: LOGIN + REGISTER (added in Phase 3)
+   Layout: [ left visual panel | right form panel ]
+   ========================================================== */
+
+/* Left panel: same look as the hero (dark green over food photo) */
+.mm-auth-visual {
+    background:
+        linear-gradient(rgba(10, 74, 58, .88), rgba(10, 74, 58, .88)),
+        url('../assets/images/login-bg.jpg') center / cover no-repeat;
+    background-color: var(--mm-primary-dark);   /* fallback if image is missing */
+    color: var(--mm-white);
+    padding: 3rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.mm-auth-visual h1 { color: var(--mm-white); font-size: 3rem; line-height: 1.15; }
+.mm-auth-visual .lead { color: rgba(255, 255, 255, .85); font-size: 1.05rem; }
+
+/* Right panel: form centered with a max width */
+.mm-auth-form { max-width: 460px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.mm-auth-form h2 { font-size: 2rem; }
+
+/* Icons inside select boxes and password fields */
+.input-icon .form-select { padding-left: 2.8rem; }
+.input-icon.has-toggle .form-control { padding-right: 3rem; }
+
+/* "SECURE ACCESS" divider line with text in the middle */
+.mm-divider {
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--mm-muted);
+    font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 1.5rem 0;
+}
+.mm-divider::before, .mm-divider::after { content: ""; flex: 1; height: 1px; background: var(--mm-border); }
+
+/* Soft help box ("Need help signing in?") */
+.mm-help-box {
+    display: flex; gap: 1rem; align-items: center;
+    background: var(--mm-primary-soft);
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-sm);
+    padding: 1rem;
+}
+
+/* Show the red message when the field inside .input-icon is invalid.
+   (Bootstrap only does this for a direct sibling, our input sits inside a wrapper.) */
+.was-validated .input-icon:has(:invalid) + .invalid-feedback { display: block; }
+
+/* Wider form box for the registration page (it has more fields) */
+.mm-auth-form-wide { max-width: 560px; }

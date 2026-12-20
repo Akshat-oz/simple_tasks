@@ -1,0 +1,1740 @@
+==========================================================================================
+        MESSMATE FRONTEND GUIDE  -  HTML, CSS, BOOTSTRAP 5 aur JAVASCRIPT
+        (Sirf wahi topics jo tumhare MessMate project me sach me use hue hain)
+==========================================================================================
+
+Ye file kaise padhni hai
+------------------------
+1. Order: PART 1 HTML  ->  PART 2 CSS  ->  PART 3 BOOTSTRAP  ->  PART 4 JAVASCRIPT
+          ->  PART 5 (last me poori list: kaun sa tag, property, class, function use hua).
+2. Har topic me 3 cheezein hain:  (a) ye kya hai,  (b) kyun use kiya,  (c) project ka example.
+3. "VIVA:" wali line wo hai jo teacher puche to seedha bol sakte ho.
+4. Code ke examples tumhare project se liye gaye hain (kahin-kahin chhota karke).
+
+Project ka bada picture (sabse pehle ye samjho)
+-----------------------------------------------
+Browser teen alag zubaan samajhta hai, aur teeno ka kaam alag hai:
+
+    HTML        = STRUCTURE   ("page me kya-kya hai":  heading, button, form, table)
+    CSS         = LOOK        ("kaisa dikhta hai":  rang, size, jagah, spacing)
+    JAVASCRIPT  = BEHAVIOUR   ("kya karta hai":  click par kya ho, form check, search)
+
+Example: Login page ka "Sign In" button.
+    HTML  -> <button type="submit">Sign In</button>          (button hai)
+    CSS   -> hara rang, gol kone, bada size                  (sundar dikhta hai)
+    JS    -> click par check karta hai ki password sahi hai ya nahi
+
+Bootstrap = ek tayyar CSS + JS ki library. Hum khud har cheez ki CSS likhne ke bajaye
+Bootstrap ki ready classes (btn, card, row, col) laga dete hain, aur sirf zaruri cheezein
+(hamare rang, sidebar, star rating) apni CSS me likhte hain.
+
+Tumhare project me file kaise jud-ti hain (har page me):
+
+    <link  href="bootstrap.min.css">      <- Bootstrap ki CSS (pehle)
+    <link  href="../css/style.css">       <- hamari CSS (baad me, taaki Bootstrap ko override kare)
+    ...
+    <script src="bootstrap.bundle.min.js">  <- Bootstrap ka JS (modal, dropdown, toast ke liye)
+    <script src="../js/main.js">            <- hamara JS
+
+Frontend vs Backend: Abhi sab kuch frontend hai. Data JavaScript ke arrays me hai (dummy).
+Baad me PHP + MySQL wo data database se dega. HTML/CSS ka design wahi rahega.
+
+
+##########################################################################################
+#                                      PART 1  :  HTML
+##########################################################################################
+
+HTML = HyperText Markup Language. Ye "tags" se bani hoti hai. Tag ka matlab: browser ko
+batana ki ye cheez kya hai.
+
+    <p>Hello</p>
+     |    |   |
+     |    |   closing tag  (band karne wala, ek / ke saath)
+     |    content (andar ka text)
+     opening tag
+
+Kuch tags khud band hote hain (void tags): <br>, <hr>, <img>, <input>, <meta>, <link>.
+
+Attribute = tag ki extra jaankari:   <a href="menu.php" class="nav-link">Menu</a>
+                                        ^^^^ attribute   ^^^^^ attribute
+
+
+1.1  PAGE KA SKELETON (har HTML page ka dhaancha)
+-------------------------------------------------
+    <!DOCTYPE html>                  <- browser ko batata hai: ye HTML5 hai
+    <html lang="en">                 <- poora page; lang = bhasha (screen reader ke liye)
+    <head>                           <- page ki "back-stage" jaankari (dikhti nahi)
+        <meta charset="UTF-8">       <- text ka encoding (Hindi/special symbols sahi dikhein)
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MessMate - Login</title>      <- browser tab me dikhne wala naam
+        <link href="..." rel="stylesheet">   <- CSS file jodna
+    </head>
+    <body>                           <- jo kuch screen par dikhta hai
+        ...
+        <script src="..."></script>  <- JS file (body ke ekdum end me)
+    </body>
+    </html>
+
+Kyun zaruri:
+  * viewport meta: iske bina mobile par page chhota (zoomed-out) dikhta hai. Ye
+    "responsive design" ki pehli shart hai.
+  * script ko body ke end me isliye rakha, taaki pehle poora HTML load ho jaye, phir JS
+    chale (warna JS ko wo elements nahi milte jo abhi load hi nahi hue).
+  * <title> har page ka alag rakha: "Menu - MessMate", "Feedback - MessMate".
+VIVA: "head me page ki settings hoti hain, body me wo jo user ko dikhta hai."
+
+Comment (HTML me note jo screen par nahi dikhta):
+    <!-- ===== SIDEBAR (Feedback is active) ===== -->
+Tumne dekha hoga har section ke upar aise comments hain. Ye code samajhne me madad karte hain.
+
+
+1.2  SEMANTIC TAGS (matlab wale tags)  --  aside, nav, header, main, section, footer
+-------------------------------------------------------------------------------------
+Ye sab <div> jaise hi box hain, bas inke naam batate hain ki us box ka kaam kya hai.
+
+    <header>   sabse upar ka hissa (page header / top bar)
+    <nav>      navigation links ka group (menu)
+    <aside>    side wali cheez (hamara dashboard sidebar)
+    <main>     page ka mukhya content (ek page me ek hi baar)
+    <section>  ek topic ka hissa (Homepage me: Features section, Contact section)
+    <footer>   sabse neeche ka hissa
+
+Project example (student dashboard ka dhaancha):
+    <aside class="mm-sidebar"> ... links ... </aside>
+    <div class="mm-main">
+        <header class="mm-topbar"> ... </header>
+        <main class="mm-content"> ... page ka content ... </main>
+    </div>
+
+Kyun: (1) code padhna aasaan, (2) screen-reader aur search engine page ko samajh paate hain
+(accessibility + SEO). Sirf <div> se bhi chal jata, par semantic tags "professional" hain.
+VIVA: "Semantic tags ka matlab hai tag ka naam hi uska kaam bata de."
+
+
+1.3  GENERIC BOX TAGS  --  div aur span
+---------------------------------------
+    <div>   BLOCK box: hamesha nayi line se shuru, poori width leta hai. Layout banane ke liye.
+    <span>  INLINE box: line ke andar rehta hai, sirf text ke hisaab se jagah. Chhote hisse
+            (jaise ek shabd par rang/badge) ke liye.
+Example:  <span class="badge-status badge-pending">Pending</span>   (text ke andar chhota badge)
+          <div class="card-body"> ... </div>                         (bada box)
+
+
+1.4  TEXT TAGS
+--------------
+    <h1> ... <h6>   headings. h1 sabse bada. Ek page me ek hi h1 rakhna acchi practice hai.
+                    Hamare project me: h1 = page title (topbar me), h2 = section title,
+                    h4/h5 = card ke title.
+    <p>             paragraph (ek anuched)
+    <strong>        mota text (important). Example: <strong id="deleteName">This item</strong>
+    <small>         chhota text. Example: <small class="text-muted">Yesterday, 9:15 PM</small>
+    <br>            line break (nayi line). Example: Expiry date ke neeche note.
+    <hr>            ek aadi lakeer (divider). Dropdown me <hr class="dropdown-divider">.
+    <code>          code jaisa text. Login page par: <code>admin</code> / <code>12345</code>
+    <i>             hum isse ICON dikhane ke liye use karte hain:  <i class="bi bi-eye"></i>
+                    (Bootstrap Icons ki class lagake; ye HTML ka original kaam nahi, ek trick hai)
+
+Special characters (entities): HTML me kuch symbols seedha nahi likhte:
+    &amp;   =  &        (jaise "Stock &amp; Expiry")
+    &copy;  =  (c)      (footer copyright)
+    &bull;  =  .        (bullet dot, complaints cards me)
+Kyun: "&" aur "<" HTML ke apne symbols hain, isliye unka alag code hota hai.
+
+
+1.5  LINKS aur FILE PATHS
+-------------------------
+    <a href="menu.php">Menu</a>
+
+href = kahan jana hai. Teen tarah ke path tumne use kiye:
+
+  1) Same folder:         href="menu.php"
+  2) Ek folder upar:      href="../index.php"        (.. ka matlab "parent folder")
+  3) Neeche ke folder me: href="pages/login.php"     (index.php se)
+  4) Same page ka hissa:  href="#todays-menu"         (# = us id wale element tak scroll)
+
+Folder structure samajhna bahut zaruri hai:
+    MessMate/
+      index.php            <- yahan se pages/menu.php likhte hain
+      pages/menu.php       <- yahan se ../css/style.css likhte hain (ek folder upar jao)
+      css/style.css
+
+Isiliye pages/ student/ admin/ ke andar ke har page me CSS/JS ka path "../" se shuru hota
+hai, aur sirf root ke index.php me "css/style.css" (bina ../).
+Common galti: path galat hone par CSS/JS load nahi hoti aur page "bina style" dikhta hai.
+(Tumhare saath login page par yahi hua tha.)
+
+Stylish buttons bhi <a> tag hain:  <a href="register.php" class="btn btn-primary">Sign Up</a>
+(Link jo button jaisa dikhta hai, kyunki sirf page badalna hai, kuch "action" nahi karna.)
+
+<button> vs <a>:  page badalna ho to <a>. Kuch karna ho (form bhejna, modal kholna) to <button>.
+
+
+1.6  IMAGES
+-----------
+    <img src="" alt="Photo uploaded by the student with the complaint" class="img-fluid">
+
+  * src  = image ki file ka path
+  * alt  = image ka text-vivaran. Agar image na dikhe ya screen reader use ho, to ye padha jata
+           hai. Accessibility ke liye har <img> me alt zaruri hai.
+Hamare project me images kam hain (icons font se aate hain, background CSS se). <img> sirf
+complaint photo preview ke liye use hua.
+
+
+1.7  LISTS  --  ul, li
+-----------------------
+    <ul>
+        <li>Aloo Paratha</li>
+        <li>Curd and Pickle</li>
+    </ul>
+ul = bina number wali list (bullets), li = list ka ek item.
+Menu cards me food items, footer ke links, dropdown menu, tips sab <ul>/<li> me hain.
+Navbar ke links bhi <ul class="navbar-nav"><li class="nav-item">...</li></ul> hain.
+(<ol> numbered list hoti hai, hamare project me use nahi hui.)
+
+
+1.8  TABLES
+-----------
+    <table class="table">
+        <thead>                      <- heading wali row ka group
+            <tr>                     <- table row
+                <th>Student ID</th>  <- table heading cell (mota, center)
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>                      <- asli data rows ka group
+            <tr><td>2512105201</td><td>Rahul Sharma</td></tr>
+        </tbody>
+    </table>
+
+  table = poori table, thead/tbody = head aur body, tr = row, th = heading cell, td = data cell.
+  Admin ke Students, Inventory, Feedback, Complaints, Menu pages sab table se bane hain.
+  colspan: ek cell ko kai column ke barabar failana (JS me "No low stock items" row me use hua):
+      <td colspan="6">No low stock items. Great!</td>
+  Table ko mobile par scroll karane ke liye usko Bootstrap ke <div class="table-responsive">
+  me lapeta hai (Part 3 me).
+  Kab table, kab div? Jab data rows/columns me ho (dates, numbers) to table. Sirf design ke liye
+  table kabhi nahi.
+
+
+1.9  FORMS  --  sabse zaruri topic (project me 10+ forms hain)
+---------------------------------------------------------------
+Form user se data leta hai. Hamare forms: login, register, contact, feedback, complaint,
+profile edit, student edit, inventory add/edit, menu add/edit, complaint response.
+
+    <form id="loginForm" class="needs-validation" novalidate>
+        <label for="username" class="form-label">Email / Student ID</label>
+        <input type="text" id="username" name="username" class="form-control"
+               placeholder="Enter your email or ID" required>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+
+(a) <form>   : saare fields ko ek saath group karta hai. Baad me PHP me:
+               <form action="login_process.php" method="post"> (data kahan aur kaise bhejna hai).
+(b) <label>  : field ka naam. for="username" ka matlab "ye label id=username wale input ka hai".
+               Label par click karo to input select ho jata hai (aur screen reader sahi padhta hai).
+(c) <input>  : ek line ka field. Iska "type" batata hai kaisa input:
+
+       type="text"      saada text (naam, supplier)
+       type="email"     email (browser '@' check karta hai)
+       type="password"  password (characters chhupte hain  ****)
+       type="tel"       phone number (mobile par number keyboard)
+       type="number"    sankhya (quantity, min stock; min/step ke saath)
+       type="date"      calendar picker (date)
+       type="time"      samay picker (meal time)
+       type="file"      file chunna (complaint photo; accept="image/*" sirf images)
+       type="search"    search box
+       type="checkbox"  tick box (Remember me, Terms)
+       type="radio"     gol button, ek group me se ek chunna (star rating ke 5 buttons)
+
+(d) <select> + <option> : dropdown.
+       <select name="hostel" required>
+           <option value="" selected disabled>Select hostel</option>   <- pehla "placeholder" option
+           <option value="Boys Hostel A">Boys Hostel A</option>
+       </select>
+    value = jo server ko jayega, andar ka text = jo user ko dikhta hai.
+    selected = by default chuna hua, disabled = chuna nahi ja sakta (sirf hint).
+(e) <textarea>  : kai line ka text (comment, description).  rows="4" = 4 line ki height.
+(f) <button>    : type="submit" -> form bhejta hai (validation chalti hai);
+                  type="button" -> kuch nahi bhejta (sirf JS ya modal ke liye).
+
+NAME attribute - PHP ke liye sabse zaruri:
+    <input name="student_id">   ->  PHP me  $_POST['student_id']
+Isiliye project me sab fields ke meaningful naam rakhe: name, email, phone, password,
+item_name, quantity, expiry_date, meal_type, rating, comment, complaint_category, description.
+"input1, box2" jaise naam kabhi nahi.
+
+id vs name:   id  = page me us element ko dhoondhne ke liye (CSS/JS, label for).  Unique hota hai.
+              name = server ko bheje jaane wale data ka naam.
+
+HTML5 VALIDATION ATTRIBUTES (browser khud check karta hai):
+    required        khali nahi chhod sakte
+    minlength="6"   kam se kam 6 characters (password, comment)
+    pattern="[0-9]{10}"   regular expression: bilkul 10 digit (phone)
+    min="0"         number ka minimum (quantity)       step="any"  decimals allowed
+    max="..."       date/number ka maximum (future date rokne ke liye JS se set kiya)
+    type="email"    email format
+    accept="image/*"  file ka type
+    readonly        dikhta hai par badal nahi sakte (Student ID edit modal me)
+    disabled        band (button/option)
+    autocomplete="current-password" / "new-password" / "email" / "tel"
+                    browser ko batata hai ki kya autofill karna hai
+    novalidate      browser ki default pop-up bubbles band; hum Bootstrap ke red messages dikhate hain
+    placeholder     field ke andar halka hint text
+
+Checkbox/radio ka form:
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+        <label class="form-check-label" for="terms">I agree to the terms and conditions.</label>
+    </div>
+
+Star rating (radio): ek hi name ke paanch radio = ek group, usme se ek hi chuna ja sakta hai:
+    <input type="radio" id="taste5" name="taste" value="5" required>
+    <label for="taste5"><i class="bi bi-star-fill"></i></label>
+    ... taste4, taste3, taste2, taste1 (name="taste" sab me same, value alag)
+
+
+1.10  data-* ATTRIBUTES  (apni custom jaankari tag me rakhna)
+--------------------------------------------------------------
+HTML tag me hum apna data rakh sakte hain, naam "data-" se shuru hona chahiye. JS use padh sakti hai.
+Tumhare project me:
+    data-id="C-1031"          button par: "ye button kis complaint ka hai"
+    data-action="edit"        button par: kaun sa kaam (view/edit/delete)
+    data-sort="name"          table heading par: kis column se sort karna hai
+    data-count="124"          dashboard number: 0 se 124 tak ginne ke liye
+    data-field="name"         profile page: is jagah profile ka 'name' dikhao
+    data-target="password"    eye button: kis input ko show/hide karna hai
+    data-success="Message sent!"   form: success toast me kya likhna hai
+    data-custom="true"        form: "generic validation.js is form ko na chhue, iska apna JS hai"
+    data-page="3"             pagination button: kaun sa page number
+JS me ye aise milta hai:  button.dataset.id   (data- hata ke likhte hain)
+Bootstrap ke apne data attributes (data-bs-toggle, data-bs-target, data-bs-dismiss) Part 3 me.
+VIVA: "data attribute se hum HTML me chhupa data rakhte hain jo JS baad me padhti hai."
+
+
+1.11  ACCESSIBILITY (sabke liye use-able banana)  --  aria-*, role, alt, label
+------------------------------------------------------------------------------
+Screen reader (aankh se na dekh paane wale log) page ko bolke padhta hai. Usko madad ke liye:
+    aria-label="Open menu"            icon-only button ka naam (jab text nahi hota)
+    aria-labelledby="deleteModalLabel"  "mera naam us heading me likha hai"
+    aria-current="page"               sidebar me abhi wala page
+    aria-expanded="false"             dropdown/collapse khula hai ya band
+    aria-controls="mainNav"           ye button kis element ko control karta hai
+    aria-hidden="true"                sirf sajaavat, screen reader ko mat bolo
+    role="alert"                      alert box (turant padho)
+    role="tablist/tab/tabpanel"       tabs ka dhaancha
+    role="radiogroup", role="img"     star group aur chart ke liye
+    tabindex="-1"                     modal par: keyboard Tab se seedha na jaye
+    title="Edit"                      mouse rakhne par chhota tooltip
+    class="visually-hidden"           screen reader ko dikhe par aankh ko nahi (hidden labels)
+Aur: har input ka <label>, har <img> ka alt, keyboard se sab kuch chalna, accha rang contrast,
+focus ka outline dikhna.
+VIVA: "Accessibility ka matlab hai website sabke liye use-able ho, keyboard aur screen reader se bhi."
+
+
+1.12  CANVAS (chart ke liye)
+----------------------------
+    <canvas id="feedbackChart" role="img" aria-label="Bar chart of average ratings"></canvas>
+<canvas> ek khali "drawing board" hai. Chart.js (JavaScript library) usme chart banati hai.
+
+
+1.13  PAGE LAYOUT PATTERNS jo tumne banaye
+------------------------------------------
+Public page :  navbar -> hero -> sections -> footer
+Auth page   :  [ left image panel | right form ]      (login, register)
+Dashboard   :  [ sidebar | topbar + content ]         (student aur admin dono)
+Modal       :  <div class="modal"> ... </div>  page ke end me (Bootstrap component, Part 3)
+
+
+1.14  HTML KI ACCHI ADATEIN jo project me follow ki
+---------------------------------------------------
+  * Indentation (andar wale tag thoda aage) taaki code padhna aasaan ho.
+  * Har section par comment.  * Meaningful id/class/name.  * CSS aur JS alag files me
+    (inline style="" aur onclick="" nahi).  * Har form field ka label.
+  * Har page me same navbar/sidebar/footer (consistency).
+
+
+##########################################################################################
+#                                      PART 2  :  CSS
+##########################################################################################
+
+CSS = Cascading Style Sheets. HTML ke elements ko sundar banati hai (rang, size, jagah).
+Rule ka dhaancha:
+
+    selector {              <- kis element par lagana hai
+        property: value;    <- kya badalna hai : kitna/kaisa
+    }
+
+    .mm-logo-text {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #0a4a3a;
+    }
+
+Tumhare project ki CSS 5 files me bati hai (har file ka alag kaam):
+    style.css      sab pages ke liye: rang (theme), buttons, forms, cards, navbar, hero, footer
+    dashboard.css  sirf student/admin: sidebar, topbar, stat cards
+    auth.css       sirf login/register: left panel, form box, "Secure Access" divider
+    student.css    sirf student: star rating, image preview, bada avatar
+    admin.css      sirf admin: pagination ka rang
+
+2.1  CSS KAISE JODTE HAIN (3 tarike)
+------------------------------------
+  1) External file (hamne yahi use kiya):  <link href="../css/style.css" rel="stylesheet">
+  2) <style> tag page ke andar          (use nahi kiya)
+  3) Inline  <p style="color:red">      (jaan-boojh ke avoid kiya)
+Kyun external: ek file se poori site badal sakti hai, code saaf rehta hai.
+
+ORDER bahut matter karta hai:  Bootstrap CSS PEHLE, hamari CSS BAAD me. Jab do rules takrayein
+to baad wala jeet-ta hai, isliye hamari file Bootstrap ko override kar pati hai.
+
+
+2.2  SELECTORS (kis element par style lagani hai)
+-------------------------------------------------
+  a) Element selector         :  p { }                 sabhi <p> par
+  b) Class selector           :  .btn { }              class="btn" wale par   (sabse zyada use)
+  c) ID selector              :  #sidebar { }          id="sidebar" wale par  (hamne CSS me kam use kiya)
+  d) Grouping                 :  h1, h2, h3 { }        kai selectors ko ek hi style (comma se)
+  e) Descendant (space)       :  .mm-sidebar .nav-link { }
+                                 sidebar ke ANDAR ke kisi bhi nav-link par
+  f) Child (>)                :  .input-icon > .bi:first-child { }
+                                 sirf SEEDHE bachche par (pota/poti par nahi)
+  g) Sibling (~)              :  .mm-stars input:checked ~ label { }
+                                 jo label us input ke BAAD, usi level par hain, sabhi par
+  h) Next sibling (+)         :  .mm-stars input:focus-visible + label { }
+                                 sirf us input ke TURANT baad wale label par
+  i) Do classes ek saath      :  .btn.active { }       (dono class wale par)
+
+Pseudo-classes (element ki "halat" par style):
+    :hover           mouse upar aaye            .btn-accent:hover { ... }
+    :focus           click/keyboard se select   .form-control:focus { border-color: green }
+    :focus-visible   khaaskar keyboard se focus (outline accessibility ke liye)
+    :checked         checkbox/radio chuna hua   (star rating me)
+    :first-child     apne parent ka pehla bachcha
+    :not(.active)    jo us class wala NAHI ho   .nav-pills .nav-link:not(.active):hover
+    :root            poora document (yahan hum variables rakhte hain)
+    :has(...)        "jiske andar ye ho"  (parent selector)
+                     .was-validated .input-icon:has(:invalid) + .invalid-feedback { display:block }
+                     matlab: agar input-icon ke andar koi galat field hai to uske baad wala
+                     red message dikhao.
+    :invalid         jo field validation me fail ho (form ke liye)
+
+Pseudo-elements (element ke andar nakli element banana, content ke saath):
+    ::before / ::after   element ke pehle/baad me ek nayi cheez jodna.
+        Example: "SECURE ACCESS" ke dono taraf lines:
+            .mm-divider::before, .mm-divider::after { content: ""; flex: 1; height: 1px; background: #e3e9e6; }
+        HTML me kuch extra likhe bina lines ban gayi.   (content: "" zaruri hai)
+    ::placeholder        input ke hint text ka rang
+
+
+2.3  CASCADE, SPECIFICITY, INHERITANCE (CSS ka dimaag)
+------------------------------------------------------
+  * Cascade: ek element par kai rules lag sakte hain; jeet-ta kaun hai?
+       1) Specificity (kis selector ki taakat zyada):  element < class < id < inline
+       2) Barabar ho to jo file/line BAAD me hai
+       3) !important sabko harata hai (hamne sirf .text-muted override me use kiya)
+  * Inheritance: kuch properties parent se bachchon me aa jati hain (color, font-family),
+    kuch nahi (border, margin). Isiliye body me font likhne se poore page par laga.
+Specificity ka example: ".mm-sidebar .nav-link" (2 class) ".nav-link" (1 class) se mazboot hai,
+isliye sidebar ke links ka rang alag dikhta hai.
+
+
+2.4  CSS VARIABLES (Custom Properties)  --  theme ka dil
+--------------------------------------------------------
+    :root {
+        --mm-primary: #1e8a56;         /* hara */
+        --mm-primary-dark: #0a4a3a;    /* gehra hara */
+        --mm-accent: #ffb400;          /* peela */
+        --mm-radius: 14px;
+    }
+    .btn-primary { --bs-btn-bg: var(--mm-primary); }
+    .card        { border-radius: var(--mm-radius); }
+
+  * "--naam: value;" se variable banta hai, "var(--naam)" se use hota hai.
+  * :root me rakhne se poore page par milta hai.
+  * FAYDA: rang ek jagah badlo, poori site badal jati hai (theme system). Hamare 18 variables
+    hain: colors (primary, accent, text, muted, border, bg), status colors, radius, shadow.
+  * Bootstrap bhi variables use karta hai (--bs-primary, --bs-body-font-family...). Hamne unko
+    apne rang se badal diya, to Bootstrap ke buttons/links/pagination bhi hamare theme me rang gaye.
+  * Seekh: Bootstrap 5.3 me links --bs-link-color-rgb padhte hain (sirf --bs-link-color nahi).
+    Pehle link blue dikh rahe the; "-rgb" wala variable set karne se theek hua.
+VIVA: "CSS variable ek jagah rang rakhne ka tarika hai taaki baar-baar hex code na likhna pade."
+
+
+2.5  COLORS aur BACKGROUND
+--------------------------
+  * Hex code      :  #1e8a56   (RRGGBB)           color: #0a4a3a;
+  * rgba()        :  rgba(10, 74, 58, .88)        (r,g,b + alpha = transparency 0 se 1)
+  * Naam          :  white, transparent
+  * background-color  : solid rang
+  * background    : shorthand (kai cheezein ek line me)
+  * linear-gradient() : do rang ke beech ka grade. Hamne ise "overlay" ke tarah use kiya:
+
+        .mm-hero {
+            background:
+                linear-gradient(rgba(10,74,58,.88), rgba(10,74,58,.88)),   /* upar: gehra hara parda */
+                url('../assets/images/login-bg.jpg') center / cover no-repeat; /* neeche: photo */
+            background-color: #0a4a3a;   /* photo na mile to ye rang */
+        }
+    Ek hi background me kai layers (comma se); pehli layer sabse upar. Dono rang same dene se
+    gradient "ek-rang ka parda" ban jata hai jo photo ko dark green kar deta hai.
+  * url() : image ka path.   "center / cover no-repeat" ka matlab:
+       center   -> beech me rakho,   cover -> poora box bharo (crop ho sakti hai),
+       no-repeat -> baar-baar mat dohrao.
+  * opacity: 0 se 1 (poora transparent se poora dikhne tak). Star rating radio hide karne me use hua.
+  * box-shadow: halki parchhai  =  0 4px 18px rgba(10,74,58,.08)
+       (x, y, blur, color). Cards ko "uthaa hua" dikhata hai.
+
+
+2.6  TYPOGRAPHY (text ki styling)
+---------------------------------
+    font-family    :  'Poppins', sans-serif     (Poppins na mile to koi bhi sans-serif)
+    font-size      :  0.95rem / 1.75rem
+    font-weight    :  400 (normal), 500, 600, 700 (bold)
+    line-height    :  1 ya 1.2    (do lines ke beech ka gap)
+    letter-spacing :  .12em       (akshron ke beech gap; "SECURE ACCESS" me)
+    text-transform :  uppercase   (sab bade akshar)
+    text-align     :  center/left
+    text-decoration:  none        (link ki underline hatana)
+    white-space    :  nowrap      (text ko ek hi line me rakho)
+    color          :  text ka rang
+Google Fonts se Poppins HTML me <link> se aaya, aur CSS me font-family se use hua.
+
+
+2.7  BOX MODEL (har element ek dabba hai)
+-----------------------------------------
+    margin   -> dabbe ke BAHAR ki jagah
+    border   -> dabbe ki line
+    padding  -> dabbe ke ANDAR (border aur text ke beech) ki jagah
+    content  -> andar ka text/image
+    width/height, max-width, min-height, max-height
+
+    .mm-auth-form { max-width: 460px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+      * max-width: 460px   boxes kitna bhi bada screen ho, 460 se zyada nahi failega
+      * width: 100%        chhote screen par poori jagah le
+      * margin: 0 auto     upar/neeche 0, left-right "auto" => beech me aa jata hai
+    Shorthand: margin: 10px 20px;  => (upar-neeche 10, left-right 20)
+               margin: 1px 2px 3px 4px; => upar, right, neeche, left (ghadi ki disha me)
+
+    border-radius: 14px      gol kone;  50% = bilkul gol (avatar)
+    border-bottom / border-top / border-color  (ek taraf ki line)
+    outline / outline-offset : border jaisa par jagah nahi leta; focus ke liye.
+    object-fit: cover        image box me bina vikrit hue fit ho.
+
+
+2.8  UNITS (naap)
+-----------------
+    px   fixed pixel                       border: 1px
+    rem  root (html) font-size ka gunak    1rem = 16px (default). Bade design ke liye acchha
+                                           kyunki user ki font setting ke saath badalta hai.
+    em   apne font-size ka gunak
+    %    parent ka hissa                   width: 100%
+    vh   screen height ka 1%               min-height: 100vh  (poori screen height)
+    s    seconds (transition: .15s)
+Project me spacing/size zyada tar rem me, chhote borders px me.
+
+
+2.9  DISPLAY aur POSITION (layout ka base)
+------------------------------------------
+display ki values:
+    block        nayi line, poori width (div, p, h1)
+    inline       line ke andar (span)
+    inline-flex  flex ka inline version (logo: icon + text ek line me)
+    flex         andar ke bachche flexbox ban jate hain
+    grid         andar ke bachche grid me
+    none         dikhao hi mat (hidden)
+
+position:
+    static    (default)
+    relative  apni jagah par, par bachchon ko anchor deta hai
+    absolute  nearest relative parent ke hisaab se ekdum alag jagah
+    fixed     screen ke hisaab se, scroll par bhi wahin (sidebar)
+    sticky    scroll par ek jagah chipak jata hai (top bar)
+    + top, right, bottom, left, inset (chaaron ek saath), z-index (kaun upar: bada number upar)
+
+Example 1 - input ke andar icon:
+    .input-icon { position: relative; }                 (anchor)
+    .input-icon > .bi:first-child {
+        position: absolute; left: 1rem; top: 50%;       (input ke andar left me)
+        transform: translateY(-50%);                    (apni aadhi height se upar khiskao => ekdum beech)
+    }
+Example 2 - fixed sidebar:
+    .mm-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; z-index: 1040; }
+    .mm-main { margin-left: 260px; }                    (content sidebar ki jagah chhod ke)
+Example 3 - sticky top bar:
+    .mm-topbar { position: sticky; top: 0; z-index: 1020; }
+transform: translate/translateX/translateY (khiskana). Sidebar mobile par:
+    transform: translateX(-100%) (poora bahar chhupa)  ->  translateX(0) (andar aa gaya)
+transition: transform .25s ease;  = badlav jhatke se nahi, 0.25 second me smooth.
+
+
+2.10  FLEXBOX (sabse zyada kaam aane wala layout)
+-------------------------------------------------
+Parent par display:flex lagao, to bachche ek line (row) me aa jate hain.
+    .mm-contact-item { display: flex; gap: 1rem; }
+Properties:
+    flex-direction   : row (default, side-by-side)  /  column (ek ke neeche ek)
+    justify-content  : MAIN axis par bachche kahan  (flex-start, center, space-between)
+    align-items      : CROSS axis par               (center = beech me, flex-start, flex-end)
+    gap              : bachchon ke beech jagah
+    flex: 1          : bachcha bachi hui saari jagah le le  (divider ki lakeeren)
+Mental model: row me  justify = left-right,  align = upar-neeche.
+Example - sidebar column me:
+    .mm-sidebar { display:flex; flex-direction:column; }
+    .mm-sidebar .nav-logout { margin-top: auto; }   <- Logout ko sabse neeche dhakel deta hai!
+
+
+2.11  GRID (chhota use)
+-----------------------
+    .mm-icon-box { display: grid; place-items: center; }
+place-items: center = andar ke item ko dono taraf beech me. (icon boxes, avatars, step numbers)
+Bootstrap ka "grid" alag cheez hai (Part 3: row/col). Wo flexbox par bana hota hai.
+
+
+2.12  RESPONSIVE DESIGN  --  @media queries
+-------------------------------------------
+Kuch rules sirf kuch screen size par lagana:
+
+    @media (max-width: 991.98px) {          <- jab screen 992px se chhoti ho (tablet/phone)
+        .mm-sidebar { transform: translateX(-100%); }     <- sidebar chhupa do
+        .mm-sidebar.show { transform: translateX(0); }    <- "show" class aane par dikhao
+        .mm-main { margin-left: 0; }
+    }
+    @media (max-width: 767.98px) {          <- phone
+        h1 { font-size: 2rem; }
+    }
+Breakpoints Bootstrap jaise rakhe: 576 / 768 / 992 / 1200 / 1400. (991.98 isliye ki Bootstrap
+"lg" 992 se shuru hota hai; 991.98 = "lg se chhota".)
+JS bas "show" class jodta/hatata hai (classList.toggle), baaki animation CSS karti hai.
+VIVA: "Media query se hum alag-alag screen size ke liye alag CSS likhte hain."
+
+
+2.13  HAMARI KHAAS CSS TRICKS (explain kar sakte ho)
+----------------------------------------------------
+(1) STAR RATING (bina JavaScript ke, sirf CSS + radio buttons)
+    HTML me stars 5,4,3,2,1 ke order me hain, aur CSS ne unko ulta (1..5) dikhaya:
+        .mm-stars { display:inline-flex; flex-direction: row-reverse; }
+        .mm-stars input { position:absolute; opacity:0; }        (radio chhupa diye, par keyboard chalta hai)
+        .mm-stars label { color:#d3dbd8; cursor:pointer; }       (khali star: grey)
+        .mm-stars label:hover,
+        .mm-stars label:hover ~ label,
+        .mm-stars input:checked ~ label { color: #ffb400; }      (peela)
+    "~" sirf BAAD wale siblings par lagta hai. row-reverse ki wajah se HTML me "baad" wale stars
+    screen par "baayein" dikhte hain. Isliye 4 star chuno to 1,2,3,4 peele, 5 grey.
+(2) Hero overlay: gradient + photo (2.5 me).
+(3) "Secure Access" divider: ::before/::after (2.2 me).
+(4) :has() se red error message tabhi dikhana jab input ke andar galat ho.
+(5) Sidebar ko mobile par chhupa ke JS se "show" class se slide karana (2.12).
+(6) Badge styles: soft pastel background + gehra text (.badge-pending etc.) - ek hi base class
+    .badge-status + alag rang wali class.
+
+2.14  CSS LIKHNE KA TARIKA JO FOLLOW KIYA
+-----------------------------------------
+  * Naming:  mm- prefix (MessMate) taaki Bootstrap ki classes se takrav na ho:
+             mm-sidebar, mm-card jaisa nahi; mm-navbar, mm-hero, mm-meal-card, mm-stat-value.
+  * Sections me comment: /* ---------- 5. FORMS ---------- */
+  * Ek jagah variables (:root), baaki jagah var() se.
+  * Bootstrap ko seedha edit nahi kiya; override kiya (hamari file baad me).
+  * Inline CSS nahi, taaki ek jagah se control rahe.
+
+
+##########################################################################################
+#                                  PART 3  :  BOOTSTRAP 5
+##########################################################################################
+
+Bootstrap = ek tayyar CSS + JavaScript library. Isme buttons, cards, navbar, grid, modal,
+form styles pehle se bane hain. Hum sirf HTML me class naam likhte hain.
+
+Kyun use kiya:  (1) tez development  (2) responsive grid  (3) professional components
+(4) mobile-first  (5) College ke project me aasaan.
+Hamara kaam: Bootstrap ki base + hamari "mm-" classes se apna look.
+
+3.1  BOOTSTRAP KAISE LAGAYA (CDN)
+---------------------------------
+CDN = internet par rakhi file; download kiye bina link se use hoti hai.
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    ...
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  * bootstrap.min.css      -> saari styles (min = chhota/compressed)
+  * bootstrap-icons.css    -> icons (<i class="bi bi-eye">)
+  * bootstrap.bundle.min.js -> JS (bundle me Popper bhi hai jo dropdown ki position sambhalta hai)
+  * Internet na ho to ye nahi chalenge (project ki ek limitation: offline me style/icons nahi).
+  * Hamara CSS Bootstrap ke BAAD aata hai taaki hum override kar sakein.
+
+
+3.2  CONTAINER aur GRID SYSTEM  (page ka layout)
+------------------------------------------------
+Container: content ko beech me rakhne wala dabba.
+    .container        fixed max-width, side me khali jagah (public pages)
+    .container-fluid  poori width (login page ka split layout)
+
+Grid = 12 column ka system. Teen cheezein: container -> row -> col.
+    <div class="container">
+        <div class="row g-4">                       <- row (columns ka group), g-4 = gutter (beech ka gap)
+            <div class="col-md-6 col-lg-4"> ... </div>   <- column
+        </div>
+    </div>
+
+col-{size}-{number}: kitne column (12 me se) lega, kis screen size se.
+    col-6      =  50% (hamesha)
+    col-md-4   =  33% jab screen >= 768px,  neeche chhoti screen par poori width (stack)
+    col-lg-8   =  66%  jab >= 992px
+    col-12     =  100%
+
+Breakpoints (screen size ke naam):
+    (none) < 576px   |  sm >= 576  |  md >= 768  |  lg >= 992  |  xl >= 1200  |  xxl >= 1400
+Mobile-first: bina size wali class sab par lagti hai, "md" wali sirf bade par.
+
+Ek hi element par kai classes mil sakti hain:
+    class="col-sm-6 col-xl-3"   => phone par poori, sm par aadhi (2 card), xl par chauthai (4 card)
+    Yahi hamare dashboard stat cards ka secret hai: phone me 1, tablet me 2, laptop me 4.
+Gutters: g-0 (koi gap nahi - login split), g-2, g-3, g-4 (bada gap). 
+    min-vh-100 = row ki min height 100% screen (login panel poori screen bhare).
+Example (student dashboard):
+    <div class="row g-3">
+        <div class="col-sm-6 col-xl-3"> <div class="card">...</div> </div>
+        ... (4 baar)
+    </div>
+
+Dhyan: row ke bachche sirf col hone chahiye; col ke andar fir nested row ban sakti hai.
+
+
+3.3  UTILITY CLASSES (chhoti ready CSS, bina CSS likhe)
+-------------------------------------------------------
+Ye project me sabse zyada use hui. Har class ek hi kaam karti hai.
+
+SPACING   -  {property}{sides}-{size}
+    property : m = margin, p = padding
+    sides    : t top, b bottom, s start(left), e end(right), x left+right, y upar+neeche, (khali)=chaaron
+    size     : 0,1,2,3,4,5 (0.25rem se 3rem tak), auto
+    mb-4  = margin-bottom bada      p-4 = chaaron taraf padding      mx-auto = left-right auto (beech)
+    py-3  = upar-neeche padding     me-2 = right me chhota gap       mt-3 = upar gap     ms-1 = left chhota gap
+    gap-2 / gap-3 = flex/grid ke bachchon ke beech gap
+
+DISPLAY
+    d-none (chhupao)   d-block   d-flex   d-inline-block
+    Responsive:  d-none d-md-block  => phone par chhupa, tablet+ par dikhao
+                 d-lg-none          => laptop par chhupa (sirf mobile ka hamburger button)
+                 d-lg-flex          => laptop se upar flex
+    Hamare project ka bada pattern:
+        <div class="card d-none d-md-block"> TABLE </div>        <- bade screen par table
+        <div class="d-md-none"> CARDS </div>                     <- phone par cards
+        (feedback aur complaint history page par)
+
+FLEX
+    d-flex   flex-column   flex-wrap (line bhar jaye to neeche)   flex-nowrap
+    justify-content-between / center    align-items-center / start / end / stretch
+    mx-lg-auto : sirf lg se upar auto margin (navbar links beech me)
+
+TEXT
+    text-center  text-muted (halka grey)  text-nowrap (ek line)  text-decoration-none (underline hatao)
+    text-reset (parent ka rang le)  text-danger / success / warning / dark (rang)
+    fw-bold / fw-semibold / fw-medium (weight)     fs-4 / fs-5 / fs-6 (font size)    lead (bada intro text)
+    small (chhota text)
+
+COLORS / BACKGROUND:   bg-white  bg-light  bg-danger
+BORDER:   border  border-0 (hatao)  border-start (sirf left)  border-4 (moti)  border-warning / border-danger
+          rounded (gol kone)  rounded-circle (poora gol)
+SIZE:     w-100 (poori width)   h-100 (parent ki poori height; cards barabar unche karne ke liye)
+POSITION: position-relative / absolute / fixed   top-0  start-100  bottom-0  end-0
+          translate-middle (apne centre se khiskao)   sticky-top (scroll par chipak jao)
+    Notification bell par lal dot:
+       <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle">
+OVERFLOW: overflow-auto (zarurat par scroll)   -> day tabs phone par sideways scroll
+VISIBILITY: visually-hidden (sirf screen reader ko)
+IMAGES:   img-fluid (image box se bahar na jaye)
+LIST:     list-unstyled (bullets hata do)
+Utility vs apni CSS: chhoti baat (spacing, flex) = utility;  baar-baar wali pehchaan wali cheez
+(sidebar, hero, star) = apni "mm-" class.
+
+
+3.4  BUTTONS
+------------
+    <button class="btn btn-primary">Save</button>
+Variants:
+    btn-primary (bhara hua hara),  btn-outline-primary (sirf border),  btn-danger (lal),
+    btn-warning (peela), btn-light (halka), btn-outline-secondary, btn-outline-danger,
+    btn-outline-light (hero ke upar safed border),  btn-link (link jaisa)
+Sizes:  btn-lg (bada), btn-sm (chhota)
+Special:
+    btn-close  : modal/toast ka X button        btn-close-white : safed X
+    btn-accent : HAMARI custom class (peela button)
+    w-100      : poori width ka button
+Hamne .btn-primary ko hara kiya CSS variable override karke (btn ka bg/border/hover/active):
+    .btn-primary { --bs-btn-bg: var(--mm-primary); --bs-btn-hover-bg: var(--mm-primary-dark); }
+disabled attribute lagane par button dhundhla aur click nahi hota (Mark In Progress logic me).
+
+
+3.5  NAVBAR (public site ka top menu) + collapse
+------------------------------------------------
+    <nav class="navbar navbar-expand-lg mm-navbar sticky-top">
+        <div class="container">
+            <a class="mm-logo" href="index.php">...</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-lg-auto"> <li class="nav-item"><a class="nav-link active">..</a></li> </ul>
+            </div>
+        </div>
+    </nav>
+  * navbar-expand-lg : laptop (lg) par links seedhe dikhte hain; usse chhoti screen par hamburger (3 lines wala button).
+  * navbar-toggler + collapse : hamburger dabane par menu khulta/band hota hai. JS likhni nahi padi;
+    data-bs-toggle="collapse" aur data-bs-target="#mainNav" se Bootstrap khud karta hai.
+  * nav-link active : current page ka link highlighted (hamne har page me manually lagaya).
+  * sticky-top : scroll karne par navbar upar chipka rahta hai.
+
+
+3.6  CARDS
+----------
+    <div class="card">
+        <div class="card-header">...</div>     (optional)
+        <div class="card-body">...</div>
+        <div class="card-footer">...</div>     (optional)
+    </div>
+Hamare project me sabse zyada use hua component: stat cards, menu cards, feedback cards, forms,
+tables ka dabba. h-100 se ek row ke saare cards barabar unche.
+Hamari CSS ne .card ka radius, border aur shadow badal diya (theme).
+
+
+3.7  BADGES (status)
+--------------------
+Bootstrap ka .badge hamne use nahi kiya; apne .badge-status + rang wali class bani:
+    <span class="badge-status badge-pending">Pending</span>
+Classes: badge-pending, badge-in-progress, badge-resolved, badge-low-stock, badge-near-expiry,
+badge-expired, badge-out-of-stock, badge-in-stock, badge-available, badge-unavailable.
+JS status ke hisaab se class chunti hai (badgeClass function, Part 4).
+
+
+3.8  ALERTS
+-----------
+    <div class="alert alert-danger" role="alert">Invalid role, username or password.</div>
+Types: alert-success (hara), alert-danger (lal), alert-warning (peela), alert-secondary (grey).
+Hamne login error, duplicate menu warning, demo-credentials note aur stock monitor ke message me use kiye.
+Chhupane/dikhane ke liye d-none class JS se jodte-hatate hain.
+
+
+3.9  TABLES
+-----------
+    <div class="table-responsive">
+        <table class="table mb-0"> ... </table>
+    </div>
+  * table  : Bootstrap ki styling (lines, padding)
+  * table-responsive : agar table screen se badi ho to sirf table ke andar sideways scroll
+    aata hai, poora page nahi hilta. Mobile ke liye zaruri.
+  * Header row ka hara-halka rang hamari CSS (.table thead th).
+
+
+3.10  FORMS (Bootstrap)
+-----------------------
+    form-label            label ki styling
+    form-control          text/email/number/date/file/textarea ki styling (poori width, border, focus)
+    form-control-lg       bada input (login/register)
+    form-select, form-select-lg   dropdown ki styling
+    form-check, form-check-input, form-check-label   checkbox/radio
+    input-group + input-group-text   input ke saath icon/text jodna (search box me search icon)
+        <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Search...">
+        </div>
+    .input-icon (HAMARI class): icon input ke andar (position absolute wali trick, CSS part 2.9)
+
+VALIDATION (Bootstrap + browser ka mix):
+    <form class="needs-validation" novalidate>      <- novalidate: browser ke default bubble band
+    Submit par JS: form.classList.add('was-validated');
+    Phir Bootstrap automatically:
+        galat field ko lal border  (:invalid)    sahi field ko hara border  (:valid)
+        <div class="invalid-feedback">Please enter your name.</div>  ko dikhata hai (galat hone par)
+    Matlab: HTML me rule (required, minlength) + invalid-feedback message likho, baaki Bootstrap.
+    .is-invalid : kisi field ko manually galat dikhane ke liye (admin response textbox me use).
+    Dhyan: .invalid-feedback tabhi dikhta hai jab wo galat input ka SEEDHA BAAD wala sibling ho.
+           Jahan input wrapper me tha (.input-icon), wahan hamne :has() wali CSS se solve kiya.
+
+
+3.11  NAV PILLS / TABS (Monday-Sunday tabs)
+-------------------------------------------
+    <ul class="nav nav-pills flex-nowrap overflow-auto" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill"
+                                     data-bs-target="#pane-monday" type="button" role="tab">Monday</button></li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="pane-monday" role="tabpanel"> ... </div>
+        <div class="tab-pane fade" id="pane-tuesday"> ... </div>
+    </div>
+  * data-bs-toggle="pill" + data-bs-target="#id" : button dabane par wo pane dikhe, baaki chhupe.
+  * tab-pane fade show active : pehla pane abhi se dikhe (fade = halki animation).
+  * flex-nowrap overflow-auto : phone par tabs line me rahein aur sideways scroll hon.
+
+
+3.12  DROPDOWN (profile menu)
+-----------------------------
+    <div class="dropdown">
+        <a class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="...">My Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+        </ul>
+    </div>
+  dropdown-menu-end : menu right se align (screen ke bahar na jaye).  dropdown-item-text : sirf text.
+
+
+3.13  LIST GROUP
+----------------
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center">...</li>
+    </ul>
+Recent Activity, Complaint Status, Stock Alerts me use hua: list ki rows lines ke saath.
+list-group-flush : bahar ki border hata do (card ke andar).
+
+
+3.14  PAGINATION
+----------------
+    <nav><ul class="pagination pagination-sm">
+        <li class="page-item active"><button class="page-link">1</button></li>
+    </ul></nav>
+page-item, page-link, active (abhi ka page), disabled. Students page par JS ye banati hai.
+Rang hamari admin.css me variables se hara kiya.
+
+
+3.15  MODAL (pop-up window)  -  project ka bada hissa
+-----------------------------------------------------
+Student ka profile edit, complaint details, inventory add/edit, delete confirm sab modal hain.
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"> <h5 class="modal-title">..</h5>
+                       <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">...</div>
+                <div class="modal-footer">...</div>
+            </div>
+        </div>
+    </div>
+Parts:  modal (bahar ka parda)  >  modal-dialog (box ki position)  >  modal-content (box)  >
+        modal-header / modal-body / modal-footer.
+Options/classes: fade (animation), modal-dialog-centered (beech me), modal-lg (bada),
+        modal-dialog-scrollable (andar scroll, lambi content ke liye).
+Kholna: (a) HTML se: <button data-bs-toggle="modal" data-bs-target="#editProfileModal">
+        (b) JS se:    var m = new bootstrap.Modal(document.getElementById('deleteModal')); m.show();
+Band karna: data-bs-dismiss="modal" wala button ya m.hide().
+Modal page ke ekdum end me likhte hain (body ke bhitar, content ke baad).
+
+
+3.16  TOAST (chhota notification)
+---------------------------------
+Green/red chhota message jo kuch second baad gayab ho jata hai ("Feedback submitted!").
+    <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+Container har page par hai (neeche-right kone). JS me hamari function showToast(msg, type)
+ek toast banati hai aur  new bootstrap.Toast(el, {delay: 3000}).show();  se dikhati hai.
+Colors text-bg-success / text-bg-danger / text-bg-warning / text-bg-info se.
+
+
+3.17  BOOTSTRAP ICONS
+---------------------
+    <i class="bi bi-eye"></i>      bi = icon font ka base, bi-eye = kaun sa icon.
+Hamne ~68 alag icons use kiye (bi-star-fill, bi-trash, bi-pencil, bi-bell, bi-people...).
+Size/rang text jaise badalte hain (fs-5, text-danger, me-2 se gap).
+
+
+3.18  BOOTSTRAP KA JAVASCRIPT (do tarike)
+-----------------------------------------
+  1) Data attributes (bina JS likhe):
+       data-bs-toggle="collapse | dropdown | modal | pill"
+       data-bs-target="#kisi_ki_id"
+       data-bs-dismiss="modal | toast"
+  2) JS API (jab hume code se control chahiye):
+       new bootstrap.Modal(element)  .show()  .hide()
+       new bootstrap.Toast(element, {delay:3000})  .show()
+       new bootstrap.Tab(element)  .show()
+     Events:  'show.bs.modal' (modal khulne wala ho tab, profile form me values bharne ke liye),
+              'hidden.bs.toast' (toast band hone par use DOM se hata do)
+
+3.19  BOOTSTRAP KE COMPONENTS JO USE NAHI HUE
+---------------------------------------------
+Progress bar, Accordion, Carousel, Offcanvas, Spinner, Breadcrumb, Tooltip, Popover. (Zaruri nahi tha.)
+
+3.20  BOOTSTRAP ko CUSTOMIZE kaise kiya (sabse acchi seekh)
+-----------------------------------------------------------
+  Tarika 1: CSS variables badalna  (:root me  --bs-primary, --bs-body-font-family...)
+  Tarika 2: Component ke variables  (.btn-primary { --bs-btn-bg: ... })
+  Tarika 3: apni nayi class  (.btn-accent, .badge-status)
+  Bootstrap ki file kabhi edit nahi ki (CDN se aati hai). Hamari CSS baad me load hoti hai.
+  Seekh: sirf Bootstrap use karne se sab "Bootstrap jaisa" dikhta hai; apna theme (rang, font,
+  radius) dene se project "apna" lagta hai.
+VIVA: "Bootstrap me hum classes likhte hain; humne uske rang ko variables se apne theme me badla."
+
+
+##########################################################################################
+#                                 PART 4  :  JAVASCRIPT
+##########################################################################################
+
+JavaScript (JS) = programming language jo browser me chalti hai. HTML/CSS "dikhate" hain, JS
+"kaam karwati" hai: click par kuch karna, form check karna, search/filter, numbers ginna.
+
+Tumhare project me 20 JS files hain, 3 tarah ki:
+    Shared helpers :  main.js (sidebar, eye icon, toast),  validation.js (form check)
+    Dummy data     :  inventory-data.js, feedback-data.js, complaint-data.js
+    Page scripts   :  login.js, register.js, students.js, inventory.js, ... (har page ki apni)
+
+4.1  JS KAISE CHALTI HAI  --  script tag aur DOMContentLoaded
+-------------------------------------------------------------
+    <script src="../js/main.js"></script>        (body ke end me)
+
+Har file ke shuru me ye pattern hai:
+    document.addEventListener('DOMContentLoaded', function () {
+        ... saara code yahan ...
+    });
+  * document = poora HTML page (JS ko page ka "remote control" mila hai).
+  * 'DOMContentLoaded' = ek event: "HTML poora load ho gaya".
+  * Kyun: code tabhi chale jab page ke saare elements ban chuke hon; warna getElementById null deta hai.
+  * function () { ... } = naam-rahit function jo us event aane par chalega (callback).
+Script ka order bhi zaruri hai:
+    main.js (showToast banata hai)  ->  inventory-data.js (data)  ->  inventory.js (data use karta hai)
+Agar order galat ho to "xyz is not defined" error aata hai.
+
+
+4.2  VARIABLES aur DATA TYPES
+-----------------------------
+    var name = 'Rahul';            // String   (text, quotes me)
+    var quantity = 25;             // Number   (poora ya decimal)
+    var isActive = true;           // Boolean  (true / false)
+    var students = [ ... ];        // Array    (list, [ ] me)
+    var student = { id: '1', name: 'Rahul' };   // Object (naam: value ke jode, { } me)
+    var x = null;  /  undefined    // "kuch nahi" / "abhi value nahi mili"
+  * var : variable banane ka purana tarika (project me yahi use hua, simple hai).
+  * Aaj kal let aur const use hote hain:  const = value badal nahi sakte,  let = badal sakte hain.
+    (Is project me let/const nahi hain; viva me pucha jaye to bol dena "var function-scope hota hai,
+    let/const block-scope; naye code me let/const behtar hain.")
+  * Naam rakhne ke niyam: camelCase (sortDirection, currentPage), meaningful.
+
+Operators:
+    +  -  *  /          math;   + string jodne ka bhi kaam karta hai:  'Showing ' + n + ' items'
+    ===  !==            barabar / barabar nahi (type bhi dekhta hai; hamesha === use karo, == nahi)
+    >  <  >=  <=        tulna
+    &&  ||  !           AUR / YA / NAHI
+    ? :                 ternary (chhota if-else):
+        var badge = s.status === 'Active' ? 'badge-available' : 'badge-expired';
+    =  +=               assign / jodke assign (current += step)
+    ++                  1 badhao (statusCount[...]++)
+Truthy/falsy: khali string '', 0, null, undefined "false jaise" maane jate hain:
+        c.response || 'No response from the admin yet.'    (response khali ho to ye default text)
+
+
+4.3  CONDITIONS aur LOOPS
+-------------------------
+    if (days !== null && days < 0) { return 'Expired'; }
+    if (...) { ... } else if (...) { ... } else { ... }
+Early return pattern (getStatus me): ek ke baad ek condition check, jo pehle sahi hui wahin return.
+Loop: for (var p = 1; p <= totalPages; p++) { html += ...; }   (pagination ke buttons banane me)
+Zyadatar loops array ke methods se (forEach, map, filter) kiye (4.6).
+
+
+4.4  FUNCTIONS  (kaam ka dabba)
+-------------------------------
+    function formatDate(isoDate) {                 // declaration: naam, input (parameter)
+        return new Date(isoDate + 'T00:00:00').toLocaleDateString('en-IN', {...});   // output
+    }
+    var text = formatDate('2026-10-04');           // call: use karna
+  * parameter = function ko diya input;  return = wapas dene wali value.
+  * Callback = function jo kisi aur function ko di jati hai:
+        button.addEventListener('click', function () { ... });
+        list.filter(function (s) { return s.status === 'Active'; });
+  * Scope: function ke andar bani variable bahar nahi dikhti. DOMContentLoaded ke andar sab kuch
+    isliye likha ki helper functions aur variables aapas me share hon par bahar ke globals na bigade.
+  * Closure/IIFE (Immediately Invoked Function Expression) - inventory-data.js me:
+        var MessMateInventory = (function () {
+            var items = [ ... ];            // private (bahar se seedha nahi dikhta)
+            function getStatus(item) {...}
+            return { items: items, getStatus: getStatus };   // sirf ye cheezein bahar dete hain
+        })();                                // () se turant chala diya
+        // dusri files me:   MessMateInventory.items   MessMateInventory.getStatus(item)
+    Ye "module pattern" hai: ek hi data/functions teen pages (inventory, monitor, reports) share karte
+    hain, isliye teeno me numbers same aate hain.
+  * Pure helper functions jo project me baar-baar aaye: escapeHtml, formatDate, dateFromToday, daysUntil,
+    badgeClass, getStatus, showToast, render.
+VIVA: "Function ek reusable code ka block hai; callback wo function jo kisi event ya method ko di jati hai."
+
+
+4.5  OBJECTS aur ARRAYS  -  hamara "dummy database"
+---------------------------------------------------
+Ek array ke andar objects = database ki table jaisa. Ek object = ek row, key = column.
+    var complaints = [
+        { id: 'C-1031', student: 'Rahul Sharma', category: 'Hygiene', status: 'Pending' },
+        { id: 'C-1030', ... }
+    ];
+    complaints[0].status          // 'Pending'      (index 0 se shuru, dot se key)
+    complaints.length             // kitne items
+    c['status']  ya  c.status     // dono tarike
+    form.elements['student_id']   // form ke field ko naam se (name attribute) pakadna
+Baad me PHP isi jagah database ki rows dega; baaki JS-HTML wahi.
+
+
+4.6  ARRAY METHODS (project ke sabse zaruri tools)
+--------------------------------------------------
+    array.forEach(function(item){...})   har item par kaam karo (kuch return nahi)
+    array.filter(function(item){ return condition; })     jo condition sahi, unki nayi list
+    array.find(function(item){ return item.id === id; })  pehla matching item (ya undefined)
+    array.some(function(item){ return ...; })             kya KOI ek item match karta hai? (true/false)
+    array.map(function(item){ return ...; })              har item ko badal kar nayi list
+    array.reduce(function(total, item){ return total + item.x; }, 0)   sabko jodke ek value (sum)
+    array.sort(function(a, b){ return a - b; })           order me lagao (compare function)
+    array.includes(x)  /  array.indexOf(x)                hai ya nahi / kahan hai
+    array.push(item)                                       end me jodo
+    array.slice(start, end)                                ek hissa kaato (pagination)
+    Object.keys(obj)                                       object ki keys ki list
+    Object.assign(target, source)                          source ki values target me copy
+    Math.max.apply(null, array)                            array ka sabse bada number
+
+Real examples:
+  FILTER (search + dropdown filters ek saath, students.js):
+      var list = students.filter(function (s) {
+          var matchText   = s.name.toLowerCase().includes(text) || s.id.includes(text);
+          var matchHostel = hostel === 'all' || s.hostel === hostel;
+          return matchText && matchHostel;        // dono sahi to rakho
+      });
+  FIND  (button ka data-id se complaint dhoondhna):
+      var c = complaints.find(function (item) { return item.id === button.dataset.id; });
+  REDUCE (average):
+      var sum = list.reduce(function (total, item) { return total + item[field]; }, 0);
+      return sum / list.length;
+  SORT (inventory me click se sort; localeCompare text ke liye, minus number ke liye):
+      list.sort(function (a, b) {
+          var result = (typeof x === 'number') ? x - y : String(x).localeCompare(String(y));
+          return sortDirection === 'asc' ? result : -result;   // ulta order = result ka sign ulta
+      });
+  SOME   (duplicate menu check):  menus.some(function (m) { return m.date === d && m.meal === meal; })
+  SLICE  (pagination ka ek page):  list.slice(start, start + PER_PAGE)
+
+
+4.7  STRINGS (text ke tools)
+----------------------------
+    .trim()            aage-peeche ke space hatao            (form values clean karne ko)
+    .toLowerCase() / .toUpperCase()   chhote/bade akshar     (search case-insensitive banane ko)
+    .includes('abc')   kya andar hai?                        (search)
+    .startsWith('image/')   kya shuru me hai?                (file type check)
+    .split('T')        tukde karo                            ('10:30'.split(':'))
+    .replace('a','b')  badlo
+    .charAt(0)         pehla akshar                          (avatar me naam ka pehla akshar)
+    .padStart(2,'0')   aage zero lagao (9 -> '09')           (date format yyyy-mm-dd)
+    .slice(4)          4th index se aage ka hissa            ('INV-005'.slice(4) = '005')
+    .localeCompare()   alphabet me tulna
+    String joda:   'Hello ' + name + '!'      (template literal `${}` project me use nahi hua)
+
+escapeHtml (SECURITY ki baat):
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text;          // textContent text ko HTML nahi maanta
+        return div.innerHTML;            // ab <, > jaise symbols safe code ban gaye
+    }
+  Agar koi user naam me <script>... likh de aur hum use seedha innerHTML me daalein to wo code chal sakta
+  hai (XSS attack). Isliye user ka likha text table me daalne se pehle escapeHtml se guzara.
+VIVA: "User ka input kabhi seedha HTML me nahi daalna; pehle escape karte hain."
+
+
+4.8  NUMBERS aur MATH
+---------------------
+    parseInt('12', 10) / parseFloat('2.5')    text ko number banao (input ki value hamesha text hoti hai)
+    Number(...)                                number me badlo
+    x.toFixed(1)           1 decimal tak (3.666 -> '3.7')  (rating average)
+    Math.round(x)  Math.floor(x)  Math.ceil(x)    paas ke / neeche ke / upar ke poorank
+    Math.abs(x)    absolute (minus hatao)         (kitne din pehle expire hua)
+    Math.max(a,b)  Math.min(a,b)
+    Math.random()  0 se 1 ke beech random          (nakli complaint ID banane me)
+Dhyan: input.value hamesha STRING hoti hai. quantity ko number banane ke liye parseFloat zaruri.
+Aur '5' + 3 = '53' (jodna), '5' * 3 = 15.
+
+
+4.9  DATE AUR TIME  (project me bahut use hua)
+----------------------------------------------
+    var now = new Date();             // abhi ka samay
+    now.getFullYear()  getMonth() (0 se 11!)  getDate()  getDay() (0=Sunday)
+    now.setDate(now.getDate() + 5)    // 5 din aage (kal, parso ki dates banane me)
+    now.setHours(0,0,0,0)             // samay hatao, sirf tareekh
+    date.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })  // "04 Oct 2026"
+Hamara "daysUntil" (expiry me kitne din bache):
+    return Math.round((new Date(isoDate + 'T00:00:00') - today) / 86400000);
+    (do dates ko ghataoge to milliseconds aate hain; 86400000 = ek din ke ms)
+BUG jo mila aur seekha: new Date().toISOString() UTC me date deta hai. India me raat 12 se subah
+5:30 tak ye KAL ki date deta tha. Isliye local date khud banayi:
+    year + '-' + String(month+1).padStart(2,'0') + '-' + String(day).padStart(2,'0')
+Aur '2026-10-04' akele ko JS UTC maanta hai; 'T00:00:00' jodne se local time maana jata hai.
+
+
+4.10  DOM  (page ko JS se padhna aur badalna)
+---------------------------------------------
+DOM = browser me HTML ka tree. JS use padh/badal sakti hai.
+
+DHUNDHNA:
+    document.getElementById('searchInput')         ek element id se  (sabse zyada: 158 baar)
+    document.querySelector('thead')                CSS selector se pehla match
+    document.querySelectorAll('[data-count]')      saare match (list jaisa), .forEach lagta hai
+    button.closest('button[data-action]')          apne ya upar ke parent me matching element dhoondho
+BANANA/JODNA:
+    var div = document.createElement('div');   parent.appendChild(div);
+BADALNA:
+    el.textContent = 'Hello'          sirf text (safe)
+    el.innerHTML = '<b>Hi</b>'        HTML code (dhyan se; escape karke)
+    el.value                          input ki value padhna/likhna
+    el.src, el.disabled, el.max       attributes ki tarah
+    el.setAttribute('role', 'alert')
+    el.className = 'badge-status ' + cls   poori class string badalna
+CLASS BADALNA (CSS ko JS se control):
+    el.classList.add('d-none')        class jodo
+    el.classList.remove('d-none')     hatao
+    el.classList.toggle('d-none', condition)   condition true to jodo, warna hatao
+    el.classList.contains('disabled')  hai ya nahi
+DATA ATTRIBUTE:
+    button.dataset.id  ->  data-id ki value;     el.dataset.count -> data-count
+FORM ELEMENTS:
+    form.elements['quantity'].value             name se field
+Example - table banana (render pattern, har page me):
+    var rows = '';
+    list.forEach(function (s) {
+        rows += '<tr><td>' + s.id + '</td><td>' + escapeHtml(s.name) + '</td></tr>';
+    });
+    tableBody.innerHTML = rows;
+Pattern: DATA (array)  ->  FILTER/SORT  ->  HTML string  ->  innerHTML.  Jab bhi kuch badla,
+phir se render() chalao. (React jaisa socho par bina library ke.)
+textContent vs innerHTML: textContent safe, innerHTML me HTML chalta hai (isliye escapeHtml).
+
+
+4.11  EVENTS  (user ke kaam par jawab)
+--------------------------------------
+    element.addEventListener('eventName', function (event) { ... });
+Events jo project me use hue:
+    click               button/link dabane par
+    submit              form bhejne par (button type=submit ya Enter)
+    input               input me har akshar likhte/badalte hi (live search/filter)
+    change              select/file ki value badalne par (status filter, photo chunna)
+    DOMContentLoaded    page load
+    show.bs.modal       Bootstrap: modal khulne wala hai
+    hidden.bs.toast     Bootstrap: toast chhup gaya
+event object:
+    event.preventDefault()    default kaam roko. Form submit par page reload hota hai; hum roke
+                              taaki JS validation kare. Link click par bhi page badalna roka ja sakta.
+    event.stopPropagation()   event ko upar ke parents tak jane se roko.
+    event.target              asli element jis par click hua
+    event.submitter           form me kis submit button se bheja (Save / Mark Resolved) - value
+                              se pata chala ki kaun sa action.
+EVENT DELEGATION (bahut zaruri technique):
+    Rows JS se banti hain, har button par alag listener lagana mushkil. Isliye parent par ek listener:
+        tableBody.addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-action]');
+            if (!button) { return; }                     // kisi aur jagah click hua
+            if (button.dataset.action === 'edit') { ... }
+        });
+    Fayda: naye rows ke buttons bhi apne aap kaam karte hain.
+VIVA: "Event delegation me hum parent par ek hi listener lagate hain aur target dekhte hain."
+
+
+4.12  FORM VALIDATION (JS ka Form API)
+--------------------------------------
+    form.checkValidity()        sab HTML rules (required, pattern, minlength) pass? true/false
+    input.setCustomValidity('Passwords do not match')   apna error laga do (khali '' = sahi)
+    form.classList.add('was-validated')    Bootstrap ko red/green dikhane do
+    form.reset()                form ko khali karo
+    input.focus()               cursor wahin le jao
+Template jo har form me hai:
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+        ... sab sahi: kaam karo (demo toast, list update) ...
+        form.reset(); form.classList.remove('was-validated');
+    });
+Custom rules hamare:
+  * password == confirm password  (register.js, setCustomValidity)
+  * expiry date >= purchase date, end time > start time  (setCustomValidity)
+  * complaint photo: type image hona chahiye, size 2 MB se kam:
+        var file = imageInput.files[0];
+        if (!file.type.startsWith('image/')) { ... }
+        if (file.size > 2 * 1024 * 1024) { ... }
+  * Resolved karne se pehle admin response zaruri (is-invalid class jodna)
+  * duplicate (ek din me ek meal ka ek menu): some() se check.
+validation.js: ek generic script jo "needs-validation" wale sab forms par chalti hai (contact form).
+Jis form ko apna logic chahiye usme data-custom="true" lagaya, aur validation.js usko chhod deta hai.
+
+
+4.13  TIMERS aur BROWSER OBJECTS
+--------------------------------
+    setTimeout(function(){ ... }, 900);     900 ms baad EK baar chalao (login ke baad redirect)
+    setInterval(function(){ ... }, 30);     har 30 ms me baar-baar (counter 0 se 124 tak ginna)
+    clearInterval(timer);                   interval roko (jab number poora ho jaye)
+    window.location.href = 'login.php';    dusre page par bhejo (redirect)
+    window.print();                         print dialog
+    URL.createObjectURL(file)               chuni hui file ka temporary link (image preview ke liye)
+Counter example (dashboard.js):
+    var timer = setInterval(function () {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        element.textContent = current;
+    }, 30);
+
+
+4.14  FILTER + SORT + PAGINATION  --  poora algorithm (students.js, viva ke liye)
+-------------------------------------------------------------------------------
+    1. Saare students array me hain.
+    2. getFiltered(): search text + hostel + status se filter -> list
+    3. totalPages = Math.ceil(list.length / 5)
+    4. start = (currentPage - 1) * 5;   pageItems = list.slice(start, start + 5)
+    5. pageItems se table ki rows (HTML string) banao, innerHTML me daalo
+    6. Pagination buttons: for loop 1 se totalPages tak, current page par "active" class
+    7. Filter badalte hi currentPage = 1 karke phir render().
+Inventory me sorting: sortKey (kaun sa column) aur sortDirection ('asc'/'desc'); heading par click
+par same column ho to direction palto, naya ho to 'asc'.
+
+
+4.15  PROJECT KI LOGIC jo explain karni aaye
+--------------------------------------------
+LOGIN (login.js)  - TEMPORARY DEMO:
+    demoUsers array me admin/student; find() se match; mile to redirect, na mile to error alert.
+    Kyun secure nahi: password JS me likha hai, koi bhi dekh sakta hai. Asli me PHP + MySQL
+    (password_hash / password_verify aur $_SESSION).
+STOCK STATUS (inventory-data.js getStatus): expired -> out -> near expiry -> low -> in stock
+    (upar se neeche, pehli sahi condition). Status DB me save nahi hota, roz nikalta hai.
+DASHBOARD COUNTER: data-count se number padhke 0 se ginna.
+MENU PAGE: new Date().getDay() se aaj ka din nikala, usi weekday ka tab Bootstrap Tab API se khola.
+PROFILE: ek profile object, showProfile() har [data-field] element me value daalta hai; edit save par
+    object badal ke dobara showProfile().
+COMPLAINT MANAGEMENT: ek form me teen submit buttons; event.submitter.value se pata kiya kaun sa dabaya.
+REPORTS: teen shared data files se numbers (reduce, filter, count), Chart.js se charts.
+
+
+4.16  CHART.JS (third-party library)
+------------------------------------
+    <canvas id="complaintChart"></canvas>   +   <script src="chart.js CDN"></script>
+    new Chart(document.getElementById('complaintChart'), {
+        type: 'doughnut',                       // bar, doughnut ...
+        data: { labels: ['Pending','In Progress','Resolved'],
+                datasets: [{ data: [3, 2, 3], backgroundColor: ['#f59f00','#0d8abc','#1e8a56'] }] },
+        options: { plugins: { legend: { position: 'bottom' } } }
+    });
+Config = object ke andar object. Hamne 3 charts banaye: bar (ratings), doughnut (complaints), bar (stock).
+typeof Chart === 'undefined' se check kiya ki library load hui ya nahi (offline me message dikhao).
+
+
+4.17  JS LIKHNE KA TARIKA jo follow kiya
+----------------------------------------
+  * Har file ke top par comment: kya karti hai + "FRONTEND DEMO" + baad me PHP kya karega.
+  * Choti functions, meaningful naam (checkPasswordMatch, getVisibleItems, openDetails).
+  * Ek page = ek JS file; common cheezein shared files me.
+  * Data (array) aur display (render) alag.
+  * HTML me inline onclick nahi; sab JS file me addEventListener se.
+  * Sab "demo" jagah clear likha ki asli kaam PHP karega.
+
+4.18  PROJECT ME MILE BUGS - inse seekho
+----------------------------------------
+  1. Date UTC bug (toISOString) - local date khud banao.
+  2. Bootstrap invalid-feedback tabhi dikhta hai jab wo input ka seedha sibling ho; wrapper me ho
+     to :has() CSS ya structure badlo.
+  3. Bootstrap 5.3 me link ka rang --bs-link-color-rgb se aata hai.
+  4. File load order galat ho to function/variable "not defined" error deta hai.
+  5. innerHTML me user ka text seedha daalna khatarnaak hai - escapeHtml.
+  6. Path me ../ bhoolne par CSS/JS load nahi hoti (login page par hua).
+
+
+##########################################################################################
+#                PART 5  :  POORI LIST  -  jo kuch is project me use hua hai
+#     (Ye list project ke code se automatic check karke banayi gayi hai; kuch bhi jhootha nahi)
+##########################################################################################
+
+5.1  HTML
+-----------
+Tags (45) + <!DOCTYPE html>:
+    <html>                     poora page
+    <head>                     page ki back-stage settings
+    <body>                     jo screen par dikhta hai
+    <meta>                     page ki jaankari (charset, viewport)
+    <title>                    browser tab ka naam
+    <link>                     CSS/font file jodna
+    <script>                   JavaScript file/code
+    <header>                   top ka hissa
+    <nav>                      navigation links ka group
+    <aside>                    side wala box (sidebar)
+    <main>                     page ka mukhya content
+    <section>                  ek topic ka hissa
+    <footer>                   neeche ka hissa
+    <div>                      block box (layout)
+    <span>                     inline box (chhota hissa)
+    <h1>                       sabse bada heading
+    <h2>                       heading
+    <h4>                       heading
+    <h5>                       heading
+    <h6>                       chhota heading
+    <p>                        paragraph
+    <strong>                   mota/important text
+    <small>                    chhota text
+    <br>                       nayi line
+    <hr>                       aadi lakeer (divider)
+    <code>                     code jaisa text
+    <i>                        icon dikhane ke liye (bi-* class)
+    <a>                        link
+    <img>                      image
+    <ul>                       bullets wali list
+    <li>                       list ka item
+    <table>                    table
+    <thead>                    table ka head group
+    <tbody>                    table ka body group
+    <tr>                       table row
+    <th>                       heading cell
+    <td>                       data cell
+    <form>                     form (fields ka group)
+    <label>                    field ka naam
+    <input>                    ek line ka field
+    <select>                   dropdown
+    <option>                   dropdown ka ek option
+    <textarea>                 kai line ka text box
+    <button>                   button
+    <canvas>                   chart banane ka drawing board
+
+Input types (11):
+    text, email, password, tel, number, date, time, file, search, checkbox, radio
+
+Attributes (29):
+    class            CSS class naam
+    id               unique pehchaan (JS/CSS/label ke liye)
+    name             form data ka naam (PHP ke liye)
+    type             input/button ka prakar
+    value            field ki value
+    placeholder      hint text
+    href             link ka path
+    src              file/image ka path
+    alt              image ka text vivaran
+    for              label ko input se jodna
+    required         zaruri field
+    minlength        kam se kam characters
+    pattern          regex (jaise 10 digit)
+    min              number ka minimum
+    step             number ka step (any = decimal)
+    readonly         sirf padh sakte, badal nahi
+    disabled         band
+    selected         pehle se chuna hua option
+    accept           file type (image/*)
+    autocomplete     browser autofill ka hint
+    novalidate       browser ke default error bubble band
+    rows             textarea ki line
+    title            tooltip
+    lang             page ki bhasha
+    charset          text encoding
+    content          meta ka value
+    rel              link ka rishta (stylesheet)
+    role             element ka kaam (screen reader)
+    tabindex         keyboard focus order
+
+Special attributes:
+    data-*  : data-id, data-action, data-sort, data-count, data-field, data-target, data-success,
+              data-custom, data-page
+    aria-*  : aria-label, aria-labelledby, aria-current, aria-expanded, aria-controls, aria-hidden
+    role    : alert, note, img, presentation, radiogroup, tab, tablist, tabpanel
+    Bootstrap data attributes: data-bs-toggle, data-bs-target, data-bs-dismiss
+Topics: page skeleton, semantic tags, links + relative paths, images + alt, lists, tables,
+        forms (label/input/select/textarea/button), HTML5 validation, name vs id, data attributes,
+        accessibility (aria/role/alt/label), canvas, entities (&amp; &copy; &bull;), comments.
+
+5.2  CSS
+---------
+Properties (56):
+    display              block/flex/grid/none
+    position             relative/absolute/fixed/sticky
+    top                  upar se doori
+    right                right se doori
+    bottom               neeche se doori
+    left                 left se doori
+    inset                chaaron taraf ek saath
+    z-index              kaun upar dikhe
+    transform            khiskana/ghumana
+    transition           smooth badlav
+    width                chaudai
+    height               unchai
+    max-width            chaudai ki had
+    min-height           kam se kam unchai
+    max-height           unchai ki had
+    margin               bahar ki jagah
+    margin-top           upar
+    margin-bottom        neeche
+    margin-left          left
+    padding              andar ki jagah
+    padding-top          upar
+    padding-left         left
+    padding-right        right
+    border               line
+    border-top           upar ki line
+    border-bottom        neeche ki line
+    border-color         line ka rang
+    border-radius        gol kone
+    box-shadow           parchhai
+    outline              focus line (jagah nahi leti)
+    outline-offset       outline aur element ka gap
+    background           background shorthand
+    background-color     background rang
+    color                text ka rang
+    opacity              transparency
+    cursor               mouse ka nishaan (pointer)
+    font-family          font
+    font-size            text ka size
+    font-weight          mota/patla
+    line-height          line ki unchai
+    letter-spacing       akshron ke beech gap
+    text-align           text ki disha
+    text-transform       uppercase
+    text-decoration      underline etc.
+    white-space          text wrap hoga ya nahi
+    vertical-align       vertical rakhna
+    list-style           bullets
+    object-fit           image ko box me fit karna
+    overflow-y           upar-neeche scroll
+    flex                 bachcha kitni jagah le
+    flex-direction       row/column
+    justify-content      main axis alignment
+    align-items          cross axis alignment
+    gap                  bachchon ke beech gap
+    place-items          grid me beech me rakhna
+    content              ::before/::after ka content
+
+Selectors / combinators:  element, .class, #id, grouping (,), descendant (space), child (>),
+                          general sibling (~), adjacent sibling (+), two classes (.a.b)
+Pseudo-classes:  :hover  :focus  :focus-visible  :checked  :first-child  :not()  :root  :has()  :invalid
+Pseudo-elements: ::before  ::after  ::placeholder
+At-rules:        @media (max-width: 991.98px) , @media (max-width: 767.98px)
+Functions:       var()  rgba()  linear-gradient()  url()  translate / translateX / translateY
+Units:           px  rem  em  %  vh  s
+display values:  block  inline-flex  flex  grid  none
+position values: relative  absolute  fixed  sticky
+Keywords:        auto, center, cover, no-repeat, nowrap, uppercase, pointer, none, column, row-reverse,
+                 flex-start, space-between, ease, !important (sirf 1 jagah)
+Topics: 3 tarike CSS jodne ke, selectors, cascade/specificity/inheritance, CSS variables (theme),
+        colors + gradient + background layers, typography, box model, units, display/position,
+        flexbox, grid, responsive (@media), pseudo-classes/elements, transitions, star-rating trick,
+        Bootstrap override, naming (mm- prefix), 5 CSS files ka organisation.
+CSS variables: --mm-primary, --mm-primary-dark, --mm-primary-soft, --mm-accent, --mm-accent-dark,
+        --mm-text, --mm-muted, --mm-border, --mm-bg, --mm-white, --mm-success, --mm-warning,
+        --mm-danger, --mm-info, --mm-radius, --mm-radius-sm, --mm-shadow, --mm-sidebar-width
+Bootstrap variables override kiye: --bs-primary, --bs-primary-rgb, --bs-body-font-family,
+        --bs-body-font-size, --bs-body-color, --bs-body-bg, --bs-link-color(-rgb),
+        --bs-btn-*  (primary button), --bs-nav-pills-*, --bs-pagination-*
+Hamari custom classes (52): mm-navbar, mm-logo (+icon/text/light), mm-hero (+sm), mm-pill, mm-section,
+        mm-section-title, mm-section-alt, mm-footer (+bottom), mm-meal-card, mm-meal-time, mm-step-number,
+        mm-contact-item, mm-icon-box, mm-empty, mm-sidebar (+overlay), mm-main, mm-topbar, mm-content,
+        mm-avatar (+lg), mm-stat-value, mm-stat-label, mm-stars, mm-rating-group, mm-image-preview,
+        mm-auth-visual, mm-auth-form (+wide), mm-divider, mm-help-box, input-icon, has-toggle,
+        toggle-password, badge-status + 10 badge-* , btn-accent, text-accent, text-brand, nav-logout
+
+5.3  BOOTSTRAP 5
+-----------------
+Classes jo use hue (group-wise):
+  [Layout / Grid]
+    container container-fluid row col-12 col-4 col-6 col-sm-4 col-sm-6 col-md-3 col-md-4
+    col-md-6 col-lg-2 col-lg-3 col-lg-4 col-lg-5 col-lg-6 col-lg-7 col-lg-8 col-xl-2
+    col-xl-3 col-xl-4 col-xl-5 col-xl-7 g-0 g-2 g-3 g-4 min-vh-100
+  [Spacing]
+    m-auto mx-auto mx-lg-auto my-4 mb-0 mb-1 mb-2 mb-3 mb-4 mb-5 mb-lg-0 me-1 me-2 ms-1
+    mt-2 mt-3 mt-4 p-0 p-1 p-3 p-4 pb-0 pb-2 pt-0 pt-3 py-3 py-4 gap-2 gap-3
+  [Display / Flex]
+    d-none d-block d-flex d-inline-block d-lg-flex d-lg-none d-md-block d-md-none
+    d-sm-inline flex-column flex-nowrap flex-wrap justify-content-between
+    justify-content-center align-items-center align-items-end align-items-start
+    align-items-stretch
+  [Text / Font]
+    text-center text-muted text-nowrap text-decoration-none text-reset text-danger
+    text-dark text-success text-warning fw-bold fw-medium fw-semibold fs-4 fs-5 fs-6 lead
+    small
+  [Color / Border / Size]
+    bg-danger bg-light bg-white border border-0 border-4 border-danger border-start
+    border-warning rounded rounded-circle w-100 h-100
+  [Position / Misc]
+    position-absolute position-fixed position-relative top-0 bottom-0 start-100 end-0
+    translate-middle sticky-top overflow-auto visually-hidden img-fluid list-unstyled fade
+    show collapse active disabled
+  [Buttons]
+    btn btn-primary btn-outline-primary btn-outline-light btn-outline-danger
+    btn-outline-secondary btn-danger btn-warning btn-light btn-link btn-lg btn-sm btn-close
+    btn-close-white
+  [Navbar / Nav / Tabs]
+    navbar navbar-expand-lg navbar-collapse navbar-nav navbar-toggler navbar-toggler-icon
+    nav nav-item nav-link nav-pills tab-content tab-pane
+  [Card / List group]
+    card card-body card-header card-footer list-group list-group-flush list-group-item
+  [Forms]
+    form-label form-control form-control-lg form-select form-select-lg form-check
+    form-check-input form-check-label input-group input-group-text needs-validation
+    invalid-feedback
+  [Alert / Table / Pagination]
+    alert alert-danger alert-secondary alert-success alert-warning table table-responsive
+    pagination pagination-sm page-item page-link
+  [Dropdown]
+    dropdown dropdown-toggle dropdown-menu dropdown-menu-end dropdown-item
+    dropdown-item-text dropdown-divider
+  [Modal / Toast]
+    modal modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg modal-content
+    modal-header modal-title modal-body modal-footer toast-container toast-body
+
+Components (13): Grid, Navbar (+collapse), Nav pills / Tabs, Dropdown, Card, Alert, Table (+responsive),
+                 Pagination, List group, Modal, Toast, Buttons, Forms (+validation states)
+Bootstrap JS:    data-bs-toggle (collapse, dropdown, modal, pill), data-bs-target, data-bs-dismiss
+                 new bootstrap.Modal().show()/.hide(), new bootstrap.Toast().show(), new bootstrap.Tab().show()
+                 events: show.bs.modal, hidden.bs.toast
+Bootstrap Icons: ~68 alag icons (bi bi-eye, bi-trash, bi-pencil, bi-star-fill, bi-people, ...)
+Setup:           CDN link (CSS + Icons CSS + bundle JS), Google Fonts (Poppins)
+Customization:   CSS variables override, apni mm- classes, load order (Bootstrap pehle, hamari baad me)
+Use NAHI hue:    Progress, Accordion, Carousel, Offcanvas, Spinner, Breadcrumb, Tooltip, Popover
+
+5.4  JAVASCRIPT
+----------------
+Built-in methods jo use hue (59):
+    getElementById       id se element
+    querySelector        CSS selector se pehla element
+    querySelectorAll     saare matching elements
+    closest              upar ke parent me match dhoondhna
+    createElement        naya element banana
+    appendChild          element jodna
+    setAttribute         attribute set karna
+    addEventListener     event sunna
+    preventDefault       default kaam roko
+    stopPropagation      event upar jane se roko
+    add                  classList: class jodo
+    remove               classList: class hatao / DOM se hatao
+    toggle               classList: on-off
+    contains             classList: hai ya nahi
+    forEach              har item par kaam
+    filter               shart par list chhaantna
+    map                  har item badalna
+    find                 pehla match
+    some                 koi ek match?
+    reduce               sum/ek value banana
+    sort                 order me lagana
+    includes             andar hai?
+    indexOf              position
+    push                 end me jodna
+    slice                hissa kaatna
+    keys                 Object.keys: keys ki list
+    assign               Object.assign: values copy
+    apply                function ko array ke saath bulana
+    trim                 space hatana
+    toLowerCase          chhote akshar
+    toUpperCase          bade akshar
+    startsWith           shuru me hai?
+    split                tukde karna
+    replace              badalna
+    charAt               ek akshar
+    padStart             aage zero/char lagana
+    localeCompare        alphabet me tulna
+    toFixed              decimal ki ginti
+    max                  Math.max
+    ceil                 Math.ceil
+    floor                Math.floor
+    round                Math.round
+    abs                  Math.abs
+    random               Math.random
+    getFullYear          saal
+    getMonth             mahina (0-11)
+    getDate              tareekh
+    getDay               din (0=Sun)
+    setDate              tareekh badalna
+    setHours             samay set
+    toLocaleDateString   tareekh ka sundar text
+    checkValidity        form valid hai?
+    setCustomValidity    apna error lagana
+    reset                form khali
+    focus                cursor le jao
+    createObjectURL      file ka temporary link
+    print                window.print
+    show                 Bootstrap Modal/Toast/Tab show
+    hide                 Bootstrap Modal hide
+
+Browser objects / globals:
+    document                       poora page
+    window.location.href           page badalna
+    window.print()                 print
+    Date / new Date()              tareekh-samay
+    Math                           ganit functions
+    Object                         Object.keys/assign
+    Number, String                 type badalna
+    parseInt, parseFloat           text se number
+    encodeURIComponent             text ko URL/data-URI safe banana
+    setTimeout                     der se ek baar
+    setInterval, clearInterval     baar-baar / roko
+    URL.createObjectURL            image preview
+    typeof                         type check
+    event.submitter                kaun sa submit button
+    bootstrap.Modal / Toast / Tab  Bootstrap JS API
+    new Chart()                    Chart.js
+
+Events (7):
+    DOMContentLoaded     page load
+    click                click
+    submit               form submit
+    input                har badlav par
+    change               value badalne par
+    show.bs.modal        modal khulne wala
+    hidden.bs.toast      toast band
+
+Language concepts: var, data types (string, number, boolean, array, object, null), operators
+        (+ - * / === && || ! ?: ++ +=), if / else if / else, for loop, functions (declaration,
+        callback / anonymous), parameters + return, scope, IIFE / module pattern, array of objects
+        (dummy database), array methods, string methods, Math, Date, DOM (find, change, create, classList,
+        dataset), events + event delegation, form validation API, timers, string-built HTML (render
+        pattern), escapeHtml (XSS), Chart.js config objects.
+NAHI use hue (par naye JS me common): let / const, arrow functions (=>), template literals (`${}`),
+        fetch / AJAX, localStorage, classes, async / await, try / catch.
+
+Project ke apne functions (file-wise):
+    complaint-data.js         toISO, dateFromToday
+    complaint-history.js      badgeClass, formatDate, render
+    complaint-management.js   toISO, dateFromToday, formatDate, escapeHtml, badgeClass, findComplaint, render, openDetails
+    complaints.js             setToday, clearImage
+    dashboard.js              (sirf DOMContentLoaded ke andar ka code)
+    feedback-data.js          toISO, dateFromToday
+    feedback-management.js    toISO, dateFromToday, formatDate, escapeHtml, ratingCell, average, render
+    feedback.js               setToday
+    inventory-data.js         toISO, dateFromToday, daysUntil, formatDate, escapeHtml, getStatus
+    inventory.js              badgeClass, expiryHtml, findItem, getVisibleItems, render, checkDates, openForm
+    login.js                  (sirf DOMContentLoaded ke andar ka code)
+    main.js                   showToast
+    menu-management.js        toISO, dateFromToday, formatDate, to12Hour, escapeHtml, findMenu, render, checkTimes, openForm
+    menu.js                   (sirf DOMContentLoaded ke andar ka code)
+    profile.js                showProfile
+    register.js               checkPasswordMatch
+    reports.js                setText, average, countWhere
+    stock-monitor.js          daysLeft, emptyRow
+    students.js               formatDate, escapeHtml, findStudent, getFiltered, render
+    validation.js             (sirf DOMContentLoaded ke andar ka code)
+
+Project ke apne common function-naam jo bahut baar aaye:
+    render()            data se table/cards banake page par dikhana
+    escapeHtml()        user ke text ko safe banana
+    formatDate()        '2026-10-04' -> '04 Oct 2026'
+    dateFromToday(n)    aaj se n din aage/peeche ki date (yyyy-mm-dd)
+    daysUntil(date)     aaj se us date tak kitne din
+    getStatus(item)     stock status (Expired / Out / Near Expiry / Low / In Stock)
+    badgeClass(status)  status ke hisaab se badge ki class
+    showToast(msg,type) neeche-right me chhota message  (main.js, har page par)
+    openForm / openDetails   modal kholna aur values bharna
+
+Project ki 20 JS files ka kaam (ek line me):
+    main.js              sidebar toggle, password eye, showToast, footer year
+    validation.js        generic form validation (needs-validation forms)
+    login.js             demo login + redirect          register.js     password match + demo signup
+    menu.js              aaj ka tab khol dena           dashboard.js    numbers 0 se ginna
+    feedback.js          feedback form + aaj ki date    complaints.js   photo preview + success modal
+    complaint-history.js student complaint list + modal profile.js      profile show/edit
+    students.js          admin: search/filter/pagination + actions
+    inventory-data.js    shared inventory data + stock rules (IIFE)
+    inventory.js         admin inventory: sort/filter/add/edit/delete
+    stock-monitor.js     3 warning lists   menu-management.js  menu add/edit/delete
+    feedback-data.js     shared feedback data               feedback-management.js  admin feedback + averages
+    complaint-data.js    shared complaint data              complaint-management.js admin status + response
+    reports.js           summaries + Chart.js charts
+
+==========================================================================================
+                                       KHATAM
+==========================================================================================
+Sujhav: Pehle HTML + Bootstrap grid + forms theek se samjho (login/register), phir CSS (flex, position,
+variables), phir JS (DOM, events, array methods). Har concept ko project ke ek page par kholke dekho:
+    Forms        -> pages/register.php + js/register.js
+    Table+JS     -> admin/students.php + js/students.js
+    Modal        -> admin/inventory.php + js/inventory.js
+    CSS trick    -> student/feedback.php (star rating) + css/student.css
+    Module/IIFE  -> js/inventory-data.js
+Viva me jo bhi pucho, "ye kyun kiya" ka jawab upar likha hai. Sab best!

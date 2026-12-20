@@ -1,0 +1,274 @@
+/* ==========================================================
+   MessMate - Global Styles
+   Used by EVERY page (public, student, admin).
+   Load order in HTML: Bootstrap CSS -> style.css -> dashboard.css
+   ========================================================== */
+
+/* ---------- 1. THEME VARIABLES (change colors here only) ---------- */
+:root {
+    /* Brand colors (taken from the login page design) */
+    --mm-primary: #1e8a56;        /* green: buttons, links */
+    --mm-primary-dark: #0a4a3a;   /* deep green: headings, sidebar, hero overlay */
+    --mm-primary-soft: #eaf5ef;   /* light green: soft boxes, hover */
+    --mm-accent: #ffb400;         /* amber/yellow: logo, highlights */
+    --mm-accent-dark: #e09c00;
+
+    /* Neutrals */
+    --mm-text: #1f2d29;
+    --mm-muted: #6b7a75;
+    --mm-border: #e3e9e6;
+    --mm-bg: #f5f8f7;
+    --mm-white: #ffffff;
+
+    /* Status colors */
+    --mm-success: #1e8a56;
+    --mm-warning: #f59f00;
+    --mm-danger: #dc3545;
+    --mm-info: #0d8abc;
+
+    /* Shape and shadow */
+    --mm-radius: 14px;
+    --mm-radius-sm: 10px;
+    --mm-shadow: 0 4px 18px rgba(10, 74, 58, 0.08);
+
+    /* Override Bootstrap defaults so Bootstrap uses our theme */
+    --bs-primary: #1e8a56;
+    --bs-primary-rgb: 30, 138, 86;
+    --bs-body-font-family: 'Poppins', sans-serif;
+    --bs-body-font-size: 0.95rem;
+    --bs-body-color: var(--mm-text);
+    --bs-body-bg: var(--mm-bg);
+    --bs-link-color: var(--mm-primary);
+    --bs-link-hover-color: var(--mm-primary-dark);
+    --bs-link-color-rgb: 30, 138, 86;          /* Bootstrap links read this one */
+    --bs-link-hover-color-rgb: 10, 74, 58;
+    --bs-border-color: var(--mm-border);
+}
+
+/* ---------- 2. BASE TYPOGRAPHY ---------- */
+body { font-family: 'Poppins', sans-serif; }
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--mm-primary-dark);
+}
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.2rem; }
+h5 { font-size: 1.05rem; }
+
+.text-muted { color: var(--mm-muted) !important; }
+.text-brand { color: var(--mm-primary-dark); }
+.text-accent { color: var(--mm-accent); }
+
+/* Keyboard focus must always be visible (accessibility) */
+:focus-visible { outline: 3px solid var(--mm-accent); outline-offset: 2px; }
+
+/* ---------- 3. LOGO (text + icon, easy to replace later) ---------- */
+.mm-logo { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; }
+.mm-logo-icon {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    background: var(--mm-accent);
+    color: var(--mm-primary-dark);
+    border-radius: 12px;
+    font-size: 1.3rem;
+}
+.mm-logo-text { font-size: 1.35rem; font-weight: 700; color: var(--mm-primary-dark); }
+.mm-logo-light .mm-logo-text { color: var(--mm-white); }
+
+/* ---------- 4. BUTTONS ---------- */
+.btn { font-weight: 600; border-radius: var(--mm-radius-sm); padding: .6rem 1.25rem; }
+.btn-lg { padding: .85rem 1.5rem; }
+
+.btn-primary {
+    --bs-btn-bg: var(--mm-primary);
+    --bs-btn-border-color: var(--mm-primary);
+    --bs-btn-hover-bg: var(--mm-primary-dark);
+    --bs-btn-hover-border-color: var(--mm-primary-dark);
+    --bs-btn-active-bg: var(--mm-primary-dark);
+    --bs-btn-active-border-color: var(--mm-primary-dark);
+    --bs-btn-disabled-bg: var(--mm-primary);
+    --bs-btn-disabled-border-color: var(--mm-primary);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--mm-primary);
+    --bs-btn-border-color: var(--mm-primary);
+    --bs-btn-hover-bg: var(--mm-primary);
+    --bs-btn-hover-border-color: var(--mm-primary);
+    --bs-btn-active-bg: var(--mm-primary);
+    --bs-btn-active-border-color: var(--mm-primary);
+}
+/* Amber button, used for hero / call-to-action */
+.btn-accent {
+    background: var(--mm-accent);
+    border-color: var(--mm-accent);
+    color: var(--mm-primary-dark);
+}
+.btn-accent:hover { background: var(--mm-accent-dark); border-color: var(--mm-accent-dark); color: var(--mm-primary-dark); }
+
+/* ---------- 5. FORMS ---------- */
+.form-label { font-weight: 500; color: var(--mm-text); }
+.form-control, .form-select {
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius-sm);
+    padding: .75rem 1rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--mm-primary);
+    box-shadow: 0 0 0 .2rem rgba(30, 138, 86, .15);
+}
+.form-control::placeholder { color: #a3aeaa; }
+.form-check-input:checked { background-color: var(--mm-primary); border-color: var(--mm-primary); }
+
+/* Input with an icon on the left (and optional eye button on the right) */
+.input-icon { position: relative; }
+.input-icon > .bi:first-child {
+    position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+    color: var(--mm-muted);
+}
+.input-icon .form-control { padding-left: 2.8rem; }
+.input-icon .toggle-password {
+    position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; color: var(--mm-muted); padding: .5rem;
+}
+
+/* ---------- 6. CARDS ---------- */
+.card {
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius);
+    box-shadow: var(--mm-shadow);
+}
+.mm-icon-box {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    background: var(--mm-primary-soft);
+    color: var(--mm-primary);
+    border-radius: 12px;
+    font-size: 1.4rem;
+}
+.mm-icon-box.accent { background: #fff4d6; color: var(--mm-accent-dark); }
+
+/* ---------- 7. STATUS BADGES ---------- */
+.badge-status {
+    padding: .4rem .75rem;
+    border-radius: 50rem;
+    font-weight: 600;
+    font-size: .78rem;
+}
+.badge-pending, .badge-low-stock, .badge-near-expiry { background: #fff3cd; color: #8a5a00; }
+.badge-in-progress { background: #d9f0fa; color: #0a6c93; }
+.badge-resolved, .badge-in-stock, .badge-available { background: #d8f0e3; color: #146c43; }
+.badge-expired, .badge-out-of-stock, .badge-unavailable { background: #fadadd; color: #a02334; }
+
+/* ---------- 8. TABLES ---------- */
+.table > :not(caption) > * > * { padding: .85rem 1rem; vertical-align: middle; }
+.table thead th {
+    background: var(--mm-primary-soft);
+    color: var(--mm-primary-dark);
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 0;
+}
+
+/* ---------- 9. PUBLIC NAVBAR ---------- */
+.mm-navbar { background: var(--mm-white); box-shadow: 0 2px 12px rgba(10, 74, 58, .06); }
+.mm-navbar .nav-link { color: var(--mm-text); font-weight: 500; }
+.mm-navbar .nav-link:hover,
+.mm-navbar .nav-link.active { color: var(--mm-primary); }
+
+/* ---------- 10. HERO (same look as the login page left side) ---------- */
+.mm-hero {
+    /* Save your background image as assets/images/login-bg.jpg */
+    background:
+        linear-gradient(rgba(10, 74, 58, .88), rgba(10, 74, 58, .88)),
+        url('../assets/images/login-bg.jpg') center / cover no-repeat;
+    background-color: var(--mm-primary-dark);   /* fallback if image is missing */
+    color: var(--mm-white);
+    padding: 5rem 0;
+}
+.mm-hero h1, .mm-hero h2 { color: var(--mm-white); font-size: 2.75rem; line-height: 1.2; }
+.mm-hero .lead { color: rgba(255, 255, 255, .85); }
+
+/* Small rounded pills ("Food Feedback", "Mess Menu"...) */
+.mm-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .6rem 1.1rem;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 50rem;
+    color: var(--mm-white);
+    font-size: .9rem;
+}
+.mm-pill .bi { color: var(--mm-accent); }
+
+/* ---------- 11. SECTIONS ---------- */
+.mm-section { padding: 4rem 0; }
+.mm-section-title { text-align: center; margin-bottom: 2.5rem; }
+.mm-section-title p { color: var(--mm-muted); }
+
+/* ---------- 12. FOOTER ---------- */
+.mm-footer { background: var(--mm-primary-dark); color: rgba(255, 255, 255, .75); padding-top: 3.5rem; }
+.mm-footer h6 { color: var(--mm-white); margin-bottom: 1rem; }
+.mm-footer a { color: rgba(255, 255, 255, .75); text-decoration: none; }
+.mm-footer a:hover { color: var(--mm-accent); }
+.mm-footer ul { list-style: none; padding: 0; margin: 0; }
+.mm-footer li { margin-bottom: .5rem; }
+.mm-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    margin-top: 2.5rem; padding: 1.25rem 0; font-size: .85rem;
+}
+
+/* ---------- 13. EMPTY STATE ---------- */
+.mm-empty { text-align: center; padding: 3rem 1rem; color: var(--mm-muted); }
+.mm-empty .bi { font-size: 2.5rem; color: var(--mm-border); }
+
+/* ---------- 14. RESPONSIVE TWEAKS ---------- */
+@media (max-width: 767.98px) {
+    h1, .mm-hero h1, .mm-hero h2 { font-size: 2rem; }
+    .mm-hero { padding: 3rem 0; }
+    .mm-section { padding: 2.5rem 0; }
+}
+
+/* ==========================================================
+   15. REUSABLE PUBLIC COMPONENTS (added in Phase 2)
+   ========================================================== */
+
+/* Meal card: Breakfast / Lunch / Dinner (also used on student menu) */
+.mm-meal-card .mm-meal-time { color: var(--mm-muted); font-size: .85rem; }
+.mm-meal-card ul { padding-left: 1.1rem; margin-bottom: 0; }
+.mm-meal-card li { margin-bottom: .25rem; }
+
+/* Numbered step circle for "How it works" */
+.mm-step-number {
+    width: 52px; height: 52px;
+    display: grid; place-items: center;
+    margin: 0 auto 1rem;
+    background: var(--mm-accent);
+    color: var(--mm-primary-dark);
+    border-radius: 50%;
+    font-size: 1.25rem; font-weight: 700;
+}
+
+/* Soft tinted section background */
+.mm-section-alt { background: var(--mm-white); }
+
+/* Small contact detail row (icon + text) */
+.mm-contact-item { display: flex; gap: 1rem; margin-bottom: 1.25rem; }
+
+/* ==========================================================
+   16. MENU PAGE ADDITIONS (added in Phase 2, item 9)
+   ========================================================== */
+
+/* Smaller hero used as a page header on inner pages */
+.mm-hero-sm { padding: 3rem 0; }
+.mm-hero-sm h1 { font-size: 2.25rem; margin-bottom: .5rem; }
+
+/* Day tabs (Monday, Tuesday...) in our green theme */
+.nav-pills {
+    --bs-nav-pills-link-active-bg: var(--mm-primary);
+    --bs-nav-pills-link-active-color: #fff;
+}
+.nav-pills .nav-link { color: var(--mm-text); font-weight: 500; border-radius: var(--mm-radius-sm); }
+.nav-pills .nav-link:not(.active):hover { background: var(--mm-primary-soft); }

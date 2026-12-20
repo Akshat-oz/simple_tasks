@@ -1,0 +1,19 @@
+/* ==========================================================
+   MessMate - admin.css
+   Components used only on admin pages.
+   Load order: Bootstrap -> style.css -> dashboard.css -> admin.css
+   ========================================================== */
+
+/* ---------- PAGINATION in our green theme ---------- */
+.pagination {
+    --bs-pagination-color: var(--mm-primary);
+    --bs-pagination-hover-color: var(--mm-primary-dark);
+    --bs-pagination-hover-bg: var(--mm-primary-soft);
+    --bs-pagination-focus-color: var(--mm-primary-dark);
+    --bs-pagination-focus-bg: var(--mm-primary-soft);
+    --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(30, 138, 86, .15);
+    --bs-pagination-active-bg: var(--mm-primary);
+    --bs-pagination-active-border-color: var(--mm-primary);
+    --bs-pagination-border-color: var(--mm-border);
+    --bs-pagination-border-radius: var(--mm-radius-sm);
+}

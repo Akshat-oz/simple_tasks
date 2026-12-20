@@ -1,0 +1,57 @@
+/* ==========================================================
+   MessMate - student.css
+   Components used only on student pages (star rating, etc.).
+   Load order: Bootstrap -> style.css -> dashboard.css -> student.css
+   ========================================================== */
+
+/* ---------- STAR RATING (pure CSS, uses radio buttons) ----------
+   HTML order is 5,4,3,2,1 and row-reverse shows them 1..5.
+   "input:checked ~ label" colours the checked star and all lower stars. */
+.mm-stars {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: .25rem;
+}
+.mm-stars input {            /* hide the radio but keep it keyboard-focusable */
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.mm-stars label {
+    font-size: 1.75rem;
+    line-height: 1;
+    color: #d3dbd8;          /* empty star */
+    cursor: pointer;
+    transition: color .15s;
+}
+.mm-stars label:hover,
+.mm-stars label:hover ~ label,
+.mm-stars input:checked ~ label { color: var(--mm-accent); }
+.mm-stars input:focus-visible + label { outline: 3px solid var(--mm-accent); outline-offset: 2px; border-radius: 4px; }
+
+/* Show the red message when no star is chosen after a submit attempt */
+.was-validated .mm-rating-group:has(input:invalid) .invalid-feedback { display: block; }
+
+/* ---------- IMAGE PREVIEW (complaint form) ---------- */
+.mm-image-preview {
+    max-height: 220px;
+    max-width: 100%;
+    border-radius: var(--mm-radius-sm);
+    border: 1px solid var(--mm-border);
+    object-fit: cover;
+}
+
+/* ---------- LARGE AVATAR (profile page) ---------- */
+.mm-avatar-lg {
+    width: 96px; height: 96px;
+    display: grid; place-items: center;
+    margin: 0 auto 1rem;
+    background: var(--mm-primary-soft);
+    color: var(--mm-primary);
+    border: 4px solid var(--mm-white);
+    box-shadow: var(--mm-shadow);
+    border-radius: 50%;
+    font-size: 2.5rem; font-weight: 700;
+}
