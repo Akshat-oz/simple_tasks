@@ -1,74 +1,120 @@
-# MessMate - Hostel Mess Management & Food Feedback System
+# MessMate
 
-HTML5 + CSS3 + JavaScript + Bootstrap 5 (frontend) and **PHP 8 + MySQL (mysqli)** (backend).
+**A web-based hostel mess management system** for managing daily menus, student feedback, complaints, and kitchen inventory in one place.
 
-## Setup (XAMPP)
-1. Project folder ko `C:\xampp\htdocs\` me rakho (jaise `htdocs\claude1`).
-2. XAMPP me **Apache** aur **MySQL** start karo.
-3. `http://localhost/phpmyadmin` -> **Import** -> `database/messmate_db.sql`.
-4. Browser me `http://localhost/<folder>/setup.php` kholo (ek baar). Ye sirf localhost se chalta hai aur kaam ke baad
-   khud ko delete karne ki koshish karta hai (na ho paye to khud delete kar do). Isse ye ban jata hai:
-   - Admin: ID `admin` / Password `Admin@123`  (**pehle login ke baad badal do**)
-   - Demo student: ID `2512105201` / Password `Student@123`
-   - Is hafte ka menu, 10 inventory items, kuch feedback aur complaints
-5. Agar `setup.php` abhi bhi folder me dikhe to use delete kar do.
-6. `http://localhost/<folder>/index.php` kholo.
-7. Background photo: `assets/images/login-bg.jpg`.
+**Live demo:** [messmate.xo.je](http://messmate.xo.je)
 
-DB settings `config/db.php` me hain (default: user `root`, password khali, database `messmate_db`).
+---
 
-## Folder structure
-```
-index.php                     Home (guest)
-pages/                        login, register, menu, about, contact (+ *_process.php, logout.php)
-student/                      dashboard, menu, feedback, complaints, complaint-history, profile (+ *_process / *_update.php)
-admin/                        dashboard, students, inventory, stock-monitor, menu-management,
-                              feedback, complaints, reports (+ *_action.php, complaint_update.php)
-includes/                     auth.php (session, guards, CSRF, flash), layout.php (sidebar/topbar),
-                              menu_helpers.php, inventory_helpers.php, public.php
-config/db.php                 mysqli connection
-database/messmate_db.sql      6 tables
-uploads/                      complaint photos (PHP execution blocked by .htaccess)
-css/  js/  assets/            frontend
-```
+## Overview
 
-## Backend kaise kaam karta hai
-| Cheez | Kahan |
+In many hostels, the mess menu, feedback, and complaints are handled on paper or over chat groups, which makes them hard to track. MessMate replaces that with a simple web app that has two roles:
+
+- **Students** view the menu, rate meals, and raise complaints with photos.
+- **Admins** manage the menu, students, inventory, and complaints, and review feedback reports.
+
+## Features
+
+### Student
+- Register (only if listed in the hostel's authorized list), log in, edit profile, and change password
+- View today's menu and the full weekly menu
+- Rate meals and submit feedback
+- Raise complaints with an optional photo, and track status (Pending, In Progress, Resolved)
+- Read admin replies in complaint history
+- Notification bell showing recent complaint updates
+
+### Admin
+- Dashboard summarizing students, complaints, and stock
+- Manage students: enable, disable, edit, delete
+- **Authorized List:** add students one by one or import from CSV; only listed students can register
+- Menu management with duplicate protection (one entry per date and meal type)
+- Inventory management with automatic stock status (In Stock, Low Stock, Near Expiry, Expired, Out of Stock)
+- Stock Monitor for low-stock and expiring items
+- Complaint handling: change status and reply to students
+- Feedback overview with average ratings
+- Reports with charts (Chart.js)
+
+## Tech Stack
+
+| Layer | Technology |
 |---|---|
-| Register (hash, duplicate check) | `pages/register_process.php` |
-| Login (password_verify, role, disabled check, session) | `pages/login_process.php` |
-| Role guard har protected page par | `require_role('student'/'admin')` in `includes/auth.php` |
-| Student: feedback / complaint (photo upload) / profile | `student/*_process.php`, `profile_update.php` |
-| Admin: students / inventory / menu / complaints | `admin/*_action.php`, `complaint_update.php` |
-| Contact form | `pages/contact_process.php` -> `contact_messages` table |
-| Stock status (NOT stored in DB) | `includes/inventory_helpers.php` (`stock_status()`) |
+| Frontend | HTML5, CSS3, Bootstrap 5, JavaScript |
+| Backend | PHP 8 (mysqli, prepared statements) |
+| Database | MySQL |
+| Charts | Chart.js |
+| Local server | XAMPP (Apache + MySQL) |
 
-Security: login attempts limit (5 galat koshish par 15 min lock, `login_attempts` table), safe session cookie (httponly, SameSite),
-CSRF token sab forms me (login/register/contact bhi), error message URL me nahi (session flash), password min 8 characters,
-contact form par honeypot + 30 sec cooldown, prepared statements (SQL injection), `htmlspecialchars` via `e()` (XSS), `password_hash()`,
-CSRF token on logged-in forms, session id regenerate on login, server-side validation (JS bypass safe),
-upload checks (real MIME type, 2 MB, random file name).
+## Security
 
-## Frontend JS (data ab PHP se aata hai)
-`main.js` (sidebar, toast, password eye) · `validation.js` (generic form check; form me `action` ho to PHP ko submit)
-· `admin-crud.js` (admin modals) · baaki ek-ek page ke chhote scripts.
+- Passwords hashed with `password_hash()` and checked with `password_verify()`
+- Role-based access control on every protected page
+- CSRF tokens on all forms
+- Prepared statements to prevent SQL injection; output escaped to prevent XSS
+- Login lockout: 5 failed attempts lock the account and IP for 15 minutes
+- Session cookies set to `HttpOnly` and `SameSite=Lax`; session ID regenerated on login
+- Server-side validation on every form, so bypassing JavaScript does not help
+- Image uploads checked for real MIME type, size (2 MB), and stored under random names
+- PHP execution blocked in the `uploads/` folder via `.htaccess`
+- Contact form protected by a honeypot field and a cooldown
 
-## Abhi nahi bana
-"Remember me" / "Forgot password" (email setup chahiye), pagination ke bina chhote lists, email notifications.
+## Getting Started (Local Setup)
 
-## Authorized registration (sirf hostel / mess students)
-- Admin panel > **Authorized List**: student add karo ya CSV import (`student_id,name,phone,hostel,room`).
-- Student register page par **Student ID + hostel office me registered phone** daalta hai. List me match ho tabhi account banta hai;
-  name/hostel/room list se aate hain. Galat koshishon par IP lock (8 fail = 15 min).
-- Admin kisi ko Block kare to uska login bhi band ho jata hai.
+**Requirements:** [XAMPP](https://www.apachefriends.org/) with PHP 8 and MySQL.
 
-## Login nahi ho raha?
-1. Naya DB: `database/messmate_db.sql` import (admin + demo student ab isme hi bante hain).
-2. Purana DB: `database/upgrade_existing_db.sql` import. 3. Ya `setup.php` kholo (admin password `Admin@123` reset kar deta hai).
-Login page par **Login As = Admin** chuno, ID `admin`.
+1. Clone or download this repository into `C:\xampp\htdocs\messmate`.
+2. Start **Apache** and **MySQL** in the XAMPP control panel.
+3. Open `http://localhost/phpmyadmin`, go to **Import**, and import `database/messmate_db.sql`.
+4. Open `http://localhost/messmate/` in your browser.
 
-## Live demo / deployment note
-`config/db.php` in this repository uses XAMPP defaults (user `root`, empty password).
-When deploying, edit that file on the server only and never commit real credentials.
-Delete `setup.php` from any public server after running it, and change the default
-admin password (`Admin@123`) immediately.
+The SQL file also creates two default accounts:
+
+| Role | ID | Password |
+|---|---|---|
+| Admin | `admin` | `Admin@123` |
+| Demo student | `2512105201` | `Student@123` |
+
+> **Change the admin password after your first login.** Never keep default credentials on a public server.
+
+**Optional:** open `http://localhost/messmate/setup.php` once to add sample menu, inventory, feedback, and complaints. It only runs from localhost, and you should delete it afterwards.
+
+Database settings are in `config/db.php` (default: user `root`, empty password, database `messmate_db`).
+
+## Deployment
+
+MessMate needs a host that supports **PHP and MySQL**. It will not run on static hosts such as Netlify or GitHub Pages.
+
+1. Create a MySQL database in your host's control panel.
+2. Import `database/messmate_db.sql` through phpMyAdmin. If your host does not allow creating databases, remove the `CREATE DATABASE` and `USE` lines first.
+3. Edit `config/db.php` **on the server** with the host, username, password, and database name. Do not commit real credentials.
+4. Upload the project files to the web root (for example `htdocs`).
+5. Change the default admin password.
+
+## Project Structure
+
+```
+index.php             Home page (guests)
+pages/                Login, register, menu, about, contact, terms
+student/              Student dashboard, menu, feedback, complaints, profile
+admin/                Dashboard, students, authorized list, inventory,
+                      stock monitor, menu management, feedback, complaints, reports
+includes/             Auth/session/CSRF helpers, shared layout, menu and inventory helpers
+config/db.php         Database connection
+database/             SQL schema and upgrade script
+uploads/              Complaint photos (PHP execution blocked)
+css/  js/  assets/    Frontend files
+```
+
+## Database
+
+The schema has 8 tables: `users`, `menu`, `feedback`, `complaints`, `inventory`, `contact_messages`, `login_attempts`, and `hostel_students`. Inventory stock status is calculated at runtime from quantity, minimum stock, and expiry date rather than stored.
+
+## Known Limitations
+
+- "Remember me" and "Forgot password" are not implemented (they need email setup)
+- No email notifications
+- Notifications have no read/unread tracking
+
+## Author
+
+**Akshat Jaiswal**
+BCA student | [LinkedIn](https://www.linkedin.com/in/akshatjais22)
