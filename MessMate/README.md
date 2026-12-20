@@ -1,3 +1,7 @@
+## Projects
+
+- [MessMate](./MessMate): hostel mess management system (PHP, MySQL, Bootstrap)
+
 # MessMate
 
 **A web-based hostel mess management system** for managing daily menus, student feedback, complaints, and kitchen inventory in one place.
